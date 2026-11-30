@@ -106,25 +106,41 @@ public class ChunkProviderTropics implements ChunkSource {
 
         // Erosion
         float erosionOffset = erosionSpline.sample((float) e);
-        
-        // Rivers
-        if (riv < 0.06f) {
-            float intensity = (1.0f - ((float) riv / 0.06f));
 
-            erosionOffset *= (1.0f - intensity);
-            
-            // Target height for the river bed (60.0f is 4 blocks below your y=64 water)
+        // Rivers
+        float riverIntensity = 0.0f;
+        if (riv < 0.06f) {
+            riverIntensity = 1.0f - ((float) riv / 0.06f);
+
+            erosionOffset *= (1.0f - riverIntensity);
+
+            // Target height for the river bed
             float riverFloor = 60.0f;
 
             // Blend finalHeight down to riverFloor based on intensity
-            // This carves a path through the cliff without adding "depth" to the bottom of the world
             finalHeight += erosionOffset;
-            finalHeight = finalHeight + (riverFloor - finalHeight) * intensity;
+            finalHeight += (riverFloor - finalHeight) * riverIntensity;
         } else {
             finalHeight += erosionOffset;
         }
 
-        return (finalHeight - y) / 4.0;
+        double noise3d = 0.0D;
+        if (c > 0.05D && y > 63) {
+            double raw3d = terrainNoise.samplePoint(x, y, z, 0.02, 0.03, 0.02) * 1.5D;
+            // Only the highest peaks of raw3d become occasional 3D boulders/overhangs
+            double peak = Math.max(0.0D, raw3d - 0.14D);
+
+            // Fade out well above finalHeight so 3D peaks don't float in mid-air
+            double aboveGround = y - finalHeight;
+            double groundAttachMask = 1.0D - MathHelper.clamp((aboveGround - 10.0D) / 6.0D, 0.0D, 1.0D);
+
+            double landMask = MathHelper.clamp((c - 0.05D) / 0.25D, 0.0D, 1.0D);
+            double riverMask = 1.0D - riverIntensity;
+
+            noise3d = peak * 18.0D * landMask * riverMask * groundAttachMask;
+        }
+
+        return ((finalHeight - y) / 4.0) + noise3d;
     }
 
     public BlockState resolveBlock(int x, int y, int z, double c, double e, double riv, double[] density) {
@@ -173,11 +189,7 @@ public class ChunkProviderTropics implements ChunkSource {
             
             // Mainland (1.0 to 0.0)
             if (c > 0.0D) {
-                if (y > 90) {
-                    return BiomeListener.TROPICS_PEAKS.surfaceBlock.getDefaultState();
-                } else {
-                    return biomeSource.getTropiBiome(x,z,c,e,riv).surfaceBlock.getDefaultState();
-                }
+                return biomeSource.getTropiBiome(x,z,c,e,riv).surfaceBlock.getDefaultState();
             }
 
             // Tropical Island & its surroundings (~ -0.7 to -1.0)
