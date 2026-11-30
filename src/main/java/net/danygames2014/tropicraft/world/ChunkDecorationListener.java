@@ -2,6 +2,7 @@ package net.danygames2014.tropicraft.world;
 
 import net.danygames2014.tropicraft.world.feature.*;
 import net.mine_diver.unsafeevents.listener.EventListener;
+import net.minecraft.world.World;
 import net.minecraft.world.biome.Biome;
 import net.modificationstation.stationapi.api.event.world.WorldEvent;
 import net.modificationstation.stationapi.api.event.world.gen.WorldGenEvent;
@@ -18,6 +19,9 @@ public class ChunkDecorationListener {
     public static PineapplePatchFeature pineapplePatchFeature;
     public static IslandHeadFeature islandHeadFeature;
 
+
+    private boolean featuresInitialized = false;
+    
     @EventListener
     public void decorate(WorldGenEvent.ChunkDecoration event) {
         if (event.world.dimension.id == 0) {
@@ -25,8 +29,11 @@ public class ChunkDecorationListener {
         }
     }
 
-    // TODO : Rewrite this to use WorldModificationEvent
     public void decorateOverworld(WorldGenEvent.ChunkDecoration event) {
+        if (!featuresInitialized) {
+            initFeatures(event.world);
+        }
+        
         /// Features that can generate in Cold Biomes
         // Island Heads
         if (WORLDGEN_CONFIG.islandHead.generateIslandHeads && event.random.nextInt(WORLDGEN_CONFIG.islandHead.islandHeadGenChance) == 0) {
@@ -72,13 +79,18 @@ public class ChunkDecorationListener {
     }
 
     @EventListener
-    public void initFeatures(WorldEvent.Init event) {
+    public void worldInit(WorldEvent.Init event) {
+        initFeatures(event.world);
+    }
+    
+    public void initFeatures(World world) {
         bambooPatchFeature = new BambooPatchFeature();
-        smallPalmTreeFeature = new SmallPalmTreeFeature(event.world);
+        smallPalmTreeFeature = new SmallPalmTreeFeature(world);
         flowerPatchFeature = new FlowerPatchFeature();
         pineapplePatchFeature = new PineapplePatchFeature();
-        islandHeadFeature = new IslandHeadFeature(event.world);
-        curvedPalmTreeFeature = new CurvedPalmTreeFeature(event.world);
-        tallPalmTreeFeature = new TallPalmTreeFeature(event.world);
+        islandHeadFeature = new IslandHeadFeature(world);
+        curvedPalmTreeFeature = new CurvedPalmTreeFeature(world);
+        tallPalmTreeFeature = new TallPalmTreeFeature(world);
+        featuresInitialized = true;
     }
 }
