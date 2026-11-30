@@ -222,7 +222,7 @@ public class ChunkProviderTropics implements ChunkSource {
                 
                 // Widen rivers approaching sea
                 if (c > seaThreshold && c < 0.0D) {
-                    riv -= MathHelper.clamp((Math.abs(c) * 0.25D), -0.02D, 0.00D);
+                    riv -= MathHelper.clamp((Math.abs(c) * 0.25D), 0.00D, 0.04D);
                 }
 
                 // Reduce the effect of rivers as they blend into sea

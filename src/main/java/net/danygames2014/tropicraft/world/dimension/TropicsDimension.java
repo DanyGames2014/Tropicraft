@@ -33,7 +33,7 @@ public class TropicsDimension extends Dimension implements TravelMessageProvider
         continentalNoise = new TropiNoiseSampler2D(seed, 5, 0.5, 2.0);
         erosionNoise = new TropiNoiseSampler2D(seed + 1, 6, 0.45, 2.0);
         peakValleyNoise = new TropiNoiseSampler2D(seed + 2, 7, 0.45, 2.0);
-        riverNoise = new TropiNoiseSampler2D(seed + 3, 2, 0.5, 2.0);
+        riverNoise = new TropiNoiseSampler2D(seed + 3, 5, 0.45, 2.0);
         terrainNoise = new TropiNoiseSampler3D(seed + 4, 5, 0.5, 2.0);
         
         biomeNoise = new TropiNoiseSampler2D(seed + 5, 3, 0.5, 2.0);
