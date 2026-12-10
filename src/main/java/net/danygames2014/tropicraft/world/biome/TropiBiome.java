@@ -6,6 +6,7 @@ import net.minecraft.world.biome.Biome;
 public class TropiBiome {
     public Biome biome;
     public Block surfaceBlock;
+    public Block soilBlock;
     
     public TropiBiome(Biome biome) {
         this.biome = biome;
@@ -13,6 +14,11 @@ public class TropiBiome {
     
     public TropiBiome setSurfaceBlock(Block surfaceBlock) {
         this.surfaceBlock = surfaceBlock;
+        return this;
+    }
+    
+    public TropiBiome setSoilBlock(Block soilBlock) {
+        this.soilBlock = soilBlock;
         return this;
     }
 }

@@ -3,6 +3,7 @@ package net.danygames2014.tropicraft.world.dimension;
 import net.danygames2014.tropicraft.init.BiomeListener;
 import net.danygames2014.tropicraft.util.MathHelper;
 import net.danygames2014.tropicraft.util.Spline;
+import net.danygames2014.tropicraft.world.biome.TropiBiome;
 import net.minecraft.block.Block;
 import net.minecraft.client.gui.screen.LoadingDisplay;
 import net.minecraft.world.World;
@@ -54,8 +55,9 @@ public class ChunkProviderTropics implements ChunkSource {
         // Sea Level is 64
 
         // 1.0 to 0.0: Landmass
-        heightSpline.addPoint(1.0f, 100.0f);
-        heightSpline.addPoint(0.8f, 85.0f);
+        heightSpline.addPoint(1.0f, 110.0f);
+        heightSpline.addPoint(0.8f, 100.0f);
+        heightSpline.addPoint(0.70f, 80.0f);
         heightSpline.addPoint(0.5f, 71.0f);
         heightSpline.addPoint(0.3f, 67.0f);
         heightSpline.addPoint(0.1f, 66.0f);
@@ -151,7 +153,7 @@ public class ChunkProviderTropics implements ChunkSource {
         }
 
         // Terrain
-        // Check if there is air or water above to determine if this is the "Surface"
+        // Check if there is air or water above to determine if this is the surface
         boolean surface = (y >= 127);
         
         surface |= density[y + 1] <= 0.0D;
@@ -189,7 +191,21 @@ public class ChunkProviderTropics implements ChunkSource {
             
             // Mainland (1.0 to 0.0)
             if (c > 0.0D) {
-                return biomeSource.getTropiBiome(x,z,c,e,riv).surfaceBlock.getDefaultState();
+                TropiBiome tropiBiome = biomeSource.getTropiBiome(x,z,c,e,riv);
+                
+                if (tropiBiome == BiomeListener.TROPICS_RIVER && y >= 68) {
+                    if (surface) {
+                        return Block.GRASS_BLOCK.getDefaultState();
+                    }
+                    
+                    return Block.DIRT.getDefaultState();
+                }
+                
+                if (surface) {
+                    return tropiBiome.surfaceBlock.getDefaultState();
+                }
+                
+                return tropiBiome.soilBlock.getDefaultState();
             }
 
             // Tropical Island & its surroundings (~ -0.7 to -1.0)
@@ -225,9 +241,9 @@ public class ChunkProviderTropics implements ChunkSource {
                 int worldX = (chunkX * 16) + x;
                 int worldZ = (chunkZ * 16) + z;
 
-                double c = continentalNoise.samplePoint(worldX, worldZ, 0.001, 0.001) * 1.9D;
-                double e = erosionNoise.samplePoint(worldX, worldZ, 0.005, 0.005);
-                double riv = Math.abs(riverNoise.samplePoint(worldX, worldZ, 0.0025, 0.0025));
+                double c = continentalNoise.samplePoint(worldX, worldZ, 0.0025, 0.0025) * 1.9D;
+                double e = erosionNoise.samplePoint(worldX, worldZ, 0.0075, 0.0075);
+                double riv = Math.abs(riverNoise.samplePoint(worldX, worldZ, 0.0035, 0.0035));
 
                 float erosionOffset = erosionSpline.sample((float) e);
                 double seaThreshold = -0.09D - (Math.max(0, erosionOffset) * 0.02D);

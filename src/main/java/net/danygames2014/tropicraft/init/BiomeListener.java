@@ -31,7 +31,7 @@ public class BiomeListener {
                 .snow(false)
                 .noDimensionFeatures()
                 .build()
-        ).setSurfaceBlock(Block.DIAMOND_BLOCK);
+        ).setSurfaceBlock(Block.DIAMOND_BLOCK).setSoilBlock(Block.SAND);
 
         TROPICS_DEEP_OCEAN = new TropiBiome(BiomeBuilder.start("tropics_deep_ocean")
                 .grassAndLeavesColor(0x08BA10)
@@ -39,7 +39,7 @@ public class BiomeListener {
                 .snow(false)
                 .noDimensionFeatures()
                 .build()
-        ).setSurfaceBlock(Block.LAPIS_BLOCK);
+        ).setSurfaceBlock(Block.LAPIS_BLOCK).setSoilBlock(Block.SAND);
 
         // Island
         TROPICS_ISLAND_BEACH = new TropiBiome(BiomeBuilder.start("tropics_island_beach")
@@ -48,7 +48,7 @@ public class BiomeListener {
                 .snow(false)
                 .noDimensionFeatures()
                 .build()
-        ).setSurfaceBlock(Tropicraft.purifiedSand);
+        ).setSurfaceBlock(Tropicraft.purifiedSand).setSoilBlock(Block.SAND);
 
         TROPICS_ISLAND = new TropiBiome(BiomeBuilder.start("tropics_island")
                 .grassAndLeavesColor(0x08CA15)
@@ -56,7 +56,7 @@ public class BiomeListener {
                 .snow(false)
                 .noDimensionFeatures()
                 .build()
-        ).setSurfaceBlock(Block.GRASS_BLOCK);
+        ).setSurfaceBlock(Block.GRASS_BLOCK).setSoilBlock(Block.DIRT);
 
         // Land Biomes
         TROPICS_BEACH = new TropiBiome(BiomeBuilder.start("tropics_beach")
@@ -65,7 +65,7 @@ public class BiomeListener {
                 .snow(false)
                 .noDimensionFeatures()
                 .build()
-        ).setSurfaceBlock(Block.SAND);
+        ).setSurfaceBlock(Block.SAND).setSoilBlock(Block.SAND);
 
         TROPICS = new TropiBiome(BiomeBuilder.start("tropics")
                 .grassAndLeavesColor(0x08FA36)
@@ -73,7 +73,7 @@ public class BiomeListener {
                 .snow(false)
                 .noDimensionFeatures()
                 .build()
-        ).setSurfaceBlock(Block.GRASS_BLOCK);
+        ).setSurfaceBlock(Block.GRASS_BLOCK).setSoilBlock(Block.DIRT);
 
         TROPICS_DUNES = new TropiBiome(BiomeBuilder.start("tropics_dunes")
                 .grassAndLeavesColor(0x08FA36)
@@ -81,7 +81,7 @@ public class BiomeListener {
                 .snow(false)
                 .noDimensionFeatures()
                 .build()
-        ).setSurfaceBlock(Block.CLAY);
+        ).setSurfaceBlock(Block.CLAY).setSoilBlock(Block.SAND);
 
         TROPICS_RAINFOREST = new TropiBiome(BiomeBuilder.start("tropics_rainforest")
                 .grassAndLeavesColor(0x08FA36)
@@ -89,7 +89,7 @@ public class BiomeListener {
                 .snow(false)
                 .noDimensionFeatures()
                 .build()
-        ).setSurfaceBlock(Block.OBSIDIAN);
+        ).setSurfaceBlock(Block.OBSIDIAN).setSoilBlock(Block.DIRT);
 
         TROPICS_ORCHARD = new TropiBiome(BiomeBuilder.start("tropics_orchard")
                 .grassAndLeavesColor(0x08FA36)
@@ -97,7 +97,7 @@ public class BiomeListener {
                 .snow(false)
                 .noDimensionFeatures()
                 .build()
-        ).setSurfaceBlock(Block.MOSSY_COBBLESTONE);
+        ).setSurfaceBlock(Block.MOSSY_COBBLESTONE).setSoilBlock(Block.DIRT);
 
         TROPICS_RIVER = new TropiBiome(BiomeBuilder.start("tropics_river")
                 .grassAndLeavesColor(0x08FA36)
@@ -105,7 +105,7 @@ public class BiomeListener {
                 .snow(false)
                 .noDimensionFeatures()
                 .build()
-        ).setSurfaceBlock(Block.BRICKS);
+        ).setSurfaceBlock(Block.BRICKS).setSoilBlock(Block.SAND);
 
         TROPICS_PLAINS = new TropiBiome(BiomeBuilder.start("tropics_plains")
                 .grassAndLeavesColor(0x08FA36)
@@ -113,7 +113,7 @@ public class BiomeListener {
                 .snow(false)
                 .noDimensionFeatures()
                 .build()
-        ).setSurfaceBlock(Block.IRON_BLOCK);
+        ).setSurfaceBlock(Block.IRON_BLOCK).setSoilBlock(Block.DIRT);
 
         TROPICS_PEAKS = new TropiBiome(BiomeBuilder.start("tropics_peaks")
                 .grassAndLeavesColor(0x08FA36)
@@ -121,6 +121,6 @@ public class BiomeListener {
                 .snow(false)
                 .noDimensionFeatures()
                 .build()
-        ).setSurfaceBlock(Block.STONE);
+        ).setSurfaceBlock(Block.STONE).setSoilBlock(Block.STONE);
     }
 }
