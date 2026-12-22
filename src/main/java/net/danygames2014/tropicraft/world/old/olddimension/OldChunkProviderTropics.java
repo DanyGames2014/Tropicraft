@@ -1,6 +1,6 @@
 package net.danygames2014.tropicraft.world.old.olddimension;
 
-import net.danygames2014.tropicraft.init.BiomeListener;
+import net.danygames2014.tropicraft.init.OldBiomeListener;
 import net.danygames2014.tropicraft.util.MathHelper;
 import net.danygames2014.tropicraft.util.Spline;
 import net.danygames2014.tropicraft.world.old.biome.OldTropiBiome;
@@ -170,15 +170,15 @@ public class OldChunkProviderTropics implements ChunkSource {
             if (y <= 63) {
                 if (riv < 0.06D) {
                     // River Bed
-                    return BiomeListener.TROPICS_RIVER.surfaceBlock.getDefaultState();
+                    return OldBiomeListener.TROPICS_RIVER.surfaceBlock.getDefaultState();
                 } else {
                     // Ocean Floor
                     if (c < -0.4D) {
-                        return BiomeListener.TROPICS_DEEP_OCEAN.surfaceBlock.getDefaultState();
+                        return OldBiomeListener.TROPICS_DEEP_OCEAN.surfaceBlock.getDefaultState();
                     }
                     
                     // Shallow Ocean Floor
-                    return BiomeListener.TROPICS_OCEAN.surfaceBlock.getDefaultState();
+                    return OldBiomeListener.TROPICS_OCEAN.surfaceBlock.getDefaultState();
                 }
             }
 
@@ -186,14 +186,14 @@ public class OldChunkProviderTropics implements ChunkSource {
             
             // Mainland Beach / Shallows (-0.5 to 0.0)
             if (c < 0.0D && c > -0.5D && y <= beachLimit) {
-                return BiomeListener.TROPICS_BEACH.surfaceBlock.getDefaultState();
+                return OldBiomeListener.TROPICS_BEACH.surfaceBlock.getDefaultState();
             }
             
             // Mainland (1.0 to 0.0)
             if (c > 0.0D) {
                 OldTropiBiome tropiBiome = biomeSource.getTropiBiome(x,z,c,e,riv);
                 
-                if (tropiBiome == BiomeListener.TROPICS_RIVER && y >= 68) {
+                if (tropiBiome == OldBiomeListener.TROPICS_RIVER && y >= 68) {
                     if (surface) {
                         return Block.GRASS_BLOCK.getDefaultState();
                     }
@@ -211,10 +211,10 @@ public class OldChunkProviderTropics implements ChunkSource {
             // Tropical Island & its surroundings (~ -0.7 to -1.0)
             if (c < -0.7D) {
                 if (c > -0.85D) {
-                    return BiomeListener.TROPICS_ISLAND_BEACH.surfaceBlock.getDefaultState();
+                    return OldBiomeListener.TROPICS_ISLAND_BEACH.surfaceBlock.getDefaultState();
                 }
 
-                return BiomeListener.TROPICS_ISLAND.surfaceBlock.getDefaultState();
+                return OldBiomeListener.TROPICS_ISLAND.surfaceBlock.getDefaultState();
             }
         }
 

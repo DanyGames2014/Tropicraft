@@ -16,6 +16,7 @@ import net.danygames2014.tropicraft.item.ShellItem;
 import net.danygames2014.tropicraft.item.TropiRecordItem;
 import net.danygames2014.tropicraft.item.armor.ScaleArmorItem;
 import net.danygames2014.tropicraft.item.food.PinaColadaItem;
+import net.danygames2014.tropicraft.world.dimension.TropicsDimension;
 import net.danygames2014.tropicraft.world.old.olddimension.OldTropicsDimension;
 import net.danygames2014.tropicraft.world.old.oldolddimension.OldOldTropicsDimension;
 import net.fabricmc.api.EnvType;
@@ -304,6 +305,7 @@ public class Tropicraft {
         if (FabricLoader.getInstance().isDevelopmentEnvironment()) {
             event.registry.register(NAMESPACE.id("old_old_tropics"), new DimensionContainer<>(OldOldTropicsDimension::new));
             event.registry.register(NAMESPACE.id("old_tropics"), new DimensionContainer<>(OldTropicsDimension::new));
+            event.registry.register(NAMESPACE.id("tropics"), new DimensionContainer<>(TropicsDimension::new));
         }
     }
 

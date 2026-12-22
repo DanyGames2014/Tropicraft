@@ -1,6 +1,6 @@
 package net.danygames2014.tropicraft.world.old.olddimension;
 
-import net.danygames2014.tropicraft.init.BiomeListener;
+import net.danygames2014.tropicraft.init.OldBiomeListener;
 import net.danygames2014.tropicraft.world.old.biome.OldTropiBiome;
 import net.minecraft.util.math.ChunkPos;
 import net.minecraft.world.World;
@@ -54,7 +54,7 @@ public class OldTropicsBiomeSource extends BiomeSource {
         // River
         if (c > -0.1 && riv < 0.06D) {
             // River Bed
-            return BiomeListener.TROPICS_RIVER;
+            return OldBiomeListener.TROPICS_RIVER;
         }
 
         // Mainland (1.0 to 0.0)
@@ -65,47 +65,47 @@ public class OldTropicsBiomeSource extends BiomeSource {
             lowest = Math.min(lowest, value);
             
             if (value > 0.5D) {
-                return BiomeListener.TROPICS_RAINFOREST;
+                return OldBiomeListener.TROPICS_RAINFOREST;
             }
             
             if (value > -0.1D && value < 0.35D) {
-                return BiomeListener.TROPICS_ORCHARD;
+                return OldBiomeListener.TROPICS_ORCHARD;
             }
             
             if (value > -0.7D && value < -0.4D) {
-                return BiomeListener.TROPICS_PLAINS;
+                return OldBiomeListener.TROPICS_PLAINS;
             }
             
-            return BiomeListener.TROPICS;
+            return OldBiomeListener.TROPICS;
         }
 
         // Mainland Beach / Shallows (0.0 to -0.1)
         if (c > -0.1D) {
-            return BiomeListener.TROPICS_BEACH;
+            return OldBiomeListener.TROPICS_BEACH;
         }
         
         // Ocean (-0.1 to -0.4)
         if (c > -0.4D) {
-            return BiomeListener.TROPICS_OCEAN;
+            return OldBiomeListener.TROPICS_OCEAN;
         }
         
         // Deep Ocean (-0.4 to -0.8)
         if (c > -0.7D) {
-            return BiomeListener.TROPICS_DEEP_OCEAN;
+            return OldBiomeListener.TROPICS_DEEP_OCEAN;
         }
 
         // Tropical Island & its surroundings (-0.7 to -1.0)
         if (c <= -0.7D) {
             // Tropical Island Beach (-0.8 to -1.0)
             if (c < -0.85D) {
-                return BiomeListener.TROPICS_ISLAND;
+                return OldBiomeListener.TROPICS_ISLAND;
             }
 
-            return BiomeListener.TROPICS_ISLAND_BEACH;
+            return OldBiomeListener.TROPICS_ISLAND_BEACH;
         }
 
         // Stone Layers
-        return BiomeListener.TROPICS;
+        return OldBiomeListener.TROPICS;
     }
 
     @Override
@@ -134,7 +134,7 @@ public class OldTropicsBiomeSource extends BiomeSource {
             downfallMap = new double[width * depth];
         }
 
-        Arrays.fill(biomes, 0, width * depth, BiomeListener.TROPICS.biome);
+        Arrays.fill(biomes, 0, width * depth, OldBiomeListener.TROPICS.biome);
 
         return biomes;
     }

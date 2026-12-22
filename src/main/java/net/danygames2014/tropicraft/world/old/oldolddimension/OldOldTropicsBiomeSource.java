@@ -1,6 +1,6 @@
 package net.danygames2014.tropicraft.world.old.oldolddimension;
 
-import net.danygames2014.tropicraft.init.BiomeListener;
+import net.danygames2014.tropicraft.init.OldBiomeListener;
 import net.minecraft.util.math.ChunkPos;
 import net.minecraft.world.World;
 import net.minecraft.world.biome.Biome;
@@ -44,25 +44,25 @@ public class OldOldTropicsBiomeSource extends BiomeSource {
 
         // Water Biomes
         if (terrainSample <= -0.71D) {
-            return BiomeListener.TROPICS_ISLAND.biome;
+            return OldBiomeListener.TROPICS_ISLAND.biome;
         } else if (terrainSample <= -0.62D) {
-            return BiomeListener.TROPICS_ISLAND_BEACH.biome;
+            return OldBiomeListener.TROPICS_ISLAND_BEACH.biome;
         } else if (terrainSample <= -0.30D) {
-            return BiomeListener.TROPICS_DEEP_OCEAN.biome;
+            return OldBiomeListener.TROPICS_DEEP_OCEAN.biome;
         } else if (terrainSample <= -0.1D) {
-            return BiomeListener.TROPICS_OCEAN.biome;
+            return OldBiomeListener.TROPICS_OCEAN.biome;
         }
         
         // Rivers
         double riverSample = riverNoise.samplePoint(x, z, 0.001D, 0.001D) * 1.9D;
 
         if (riverSample > 0.0D && riverSample < 0.03D) {
-            return BiomeListener.TROPICS_RIVER.biome;
+            return OldBiomeListener.TROPICS_RIVER.biome;
         }
 
         // Beaches
         if (terrainSample < 0.0D) {
-            return BiomeListener.TROPICS_BEACH.biome;
+            return OldBiomeListener.TROPICS_BEACH.biome;
         }
 
         // Land Biomes
@@ -76,7 +76,7 @@ public class OldOldTropicsBiomeSource extends BiomeSource {
 //                return BiomeListener.TROPICS_ORCHARD;
 //            }
 
-        return BiomeListener.TROPICS.biome;
+        return OldBiomeListener.TROPICS.biome;
     }
 
     @Override
@@ -103,7 +103,7 @@ public class OldOldTropicsBiomeSource extends BiomeSource {
             downfallMap = new double[width * depth];
         }
 
-        Arrays.fill(biomes, 0, width * depth, BiomeListener.TROPICS);
+        Arrays.fill(biomes, 0, width * depth, OldBiomeListener.TROPICS);
 
         return biomes;
     }

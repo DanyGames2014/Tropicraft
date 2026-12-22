@@ -1,0 +1,66 @@
+package net.danygames2014.tropicraft.world.biome;
+
+import net.danygames2014.tropicraft.init.BiomeListener;
+import net.minecraft.block.Block;
+import net.minecraft.entity.Entity;
+import net.minecraft.world.biome.Biome;
+
+public class TropicraftBiome extends Biome {
+    public float baseHeight;
+    public float heightVariation;
+    public float temperature;
+    public float downfall;
+    public Block surfaceBlock;
+    public Block soilBlock;
+
+    public Block beachTopBlock = Block.SAND;
+    public Block beachFillerBlock = Block.SANDSTONE;
+    public boolean beachLayerLowered = false;
+    public Block beachAlternateTopBlock = Block.SAND;
+    public Block beachAlternateFillerBlock = Block.SANDSTONE;
+    public boolean beachAlternateLayerLowered = false;
+    public Block underwaterTopBlock = Block.DIRT;
+    public Block underwaterFillerBlock = Block.DIRT;
+    
+    public TropicraftBiome(int id) {
+        BiomeListener.BY_ID[id] = this;
+    }
+
+    public TropicraftBiome setBiomeName(String name) {
+        this.setName(name);
+        return this;
+    }
+    
+    public TropicraftBiome setColor(int color) {
+        this.grassColor = color;
+        return this;
+    }
+    
+    public TropicraftBiome setTemperatureAndDownfall(float temperature, float downfall) {
+        if (temperature > 0.1F && temperature < 0.2F) {
+            throw new IllegalArgumentException("Please avoid temperatures in the range 0.1 - 0.2 because of snow");
+        }
+
+        this.temperature = temperature;
+        this.downfall = downfall;
+        return this;
+    }
+
+    public TropicraftBiome setHeight(float baseHeight, float heightVariation) {
+        this.baseHeight = baseHeight;
+        this.heightVariation = heightVariation;
+        return this;
+    }
+
+    protected void addMobWithNaturalSpawn(Class<? extends Entity> clazz, int minGroupSize, int maxGroupSize, int weight) {
+        this.addPassiveEntity(clazz, weight);
+    }
+
+    protected void addMonsterWithNaturalSpawn(Class<? extends Entity> clazz, int minGroupSize, int maxGroupSize, int weight) {
+        this.addHostileEntity(clazz, weight);
+    }
+
+    protected void addWaterMobWithNaturalSpawn(Class<? extends Entity> clazz, int minGroupSize, int maxGroupSize, int weight) {
+        this.addWaterEntity(clazz, weight);
+    }
+}

@@ -1,0 +1,38 @@
+package net.danygames2014.tropicraft.world.dimension;
+
+import net.fabricmc.api.EnvType;
+import net.fabricmc.api.EnvironmentInterface;
+import net.minecraft.world.chunk.ChunkSource;
+import net.minecraft.world.dimension.Dimension;
+import net.modificationstation.stationapi.api.client.world.dimension.TravelMessageProvider;
+
+@EnvironmentInterface(value = EnvType.CLIENT, itf = TravelMessageProvider.class)
+public class TropicsDimension extends Dimension implements TravelMessageProvider {
+
+    public TropicsDimension(int id) {
+        this.id = id;
+    }
+
+    // Translation
+    @Override
+    public String getEnteringTranslationKey() {
+        return "dim.tropicraft.tropics.entering";
+    }
+
+    @Override
+    public String getLeavingTranslationKey() {
+        return "dim.tropicraft.tropics.leaving";
+    }
+
+    // Worldgen
+    @Override
+    protected void initBiomeSource() {
+        // TODO
+    }
+
+    @Override
+    public ChunkSource createChunkGenerator() {
+        // TODO
+        return null;
+    }
+}

@@ -1,7 +1,7 @@
 package net.danygames2014.tropicraft.world.old.oldolddimension;
 
 import net.danygames2014.tropicraft.Tropicraft;
-import net.danygames2014.tropicraft.init.BiomeListener;
+import net.danygames2014.tropicraft.init.OldBiomeListener;
 import net.minecraft.block.Block;
 import net.minecraft.client.gui.screen.LoadingDisplay;
 import net.minecraft.world.World;
@@ -70,19 +70,19 @@ public class OldOldChunkProviderTropics implements ChunkSource {
 
                 // Fill the surface
                 // Land Biomes
-                if (biome == BiomeListener.TROPICS.biome) {
+                if (biome == OldBiomeListener.TROPICS.biome) {
                     height = height + (int) (terrainNoise * 40D);
                     chunk.setBlockState(x, height, z, Block.GRASS_BLOCK.getDefaultState());
 
-                } else if (biome == BiomeListener.TROPICS_DUNES.biome) {
+                } else if (biome == OldBiomeListener.TROPICS_DUNES.biome) {
                     height = height + (int) (terrainNoise * 15D);
                     chunk.setBlockState(x, height, z, Block.SAND.getDefaultState());
 
-                } else if (biome == BiomeListener.TROPICS_ORCHARD.biome) {
+                } else if (biome == OldBiomeListener.TROPICS_ORCHARD.biome) {
                     height = height + (int) (terrainNoise * 15D);
                     chunk.setBlockState(x, height, z, Block.GOLD_BLOCK.getDefaultState());
 
-                } else if (biome == BiomeListener.TROPICS_RIVER.biome) {
+                } else if (biome == OldBiomeListener.TROPICS_RIVER.biome) {
                     double riverNoise = riverNoiseSampler.samplePoint((chunkX << 4) + x, (chunkZ << 4) + z, 0.001D, 0.001D) * 1.9D;
                     
                     height--;
@@ -96,12 +96,12 @@ public class OldOldChunkProviderTropics implements ChunkSource {
 
                     chunk.setBlockState(x, height, z, Block.BRICKS.getDefaultState());
 
-                } else if (biome == BiomeListener.TROPICS_BEACH.biome) {
+                } else if (biome == OldBiomeListener.TROPICS_BEACH.biome) {
                     height = height + (int) (terrainNoise * 3D);
                     chunk.setBlockState(x, height, z, Block.SAND.getDefaultState());
 
                 // Water Biomes
-                } else if (biome == BiomeListener.TROPICS_OCEAN.biome) {
+                } else if (biome == OldBiomeListener.TROPICS_OCEAN.biome) {
                     height = (height - 1) + (int) (terrainNoise * 8D);
                     chunk.setBlockState(x, height, z, Block.DIAMOND_BLOCK.getDefaultState());
 
@@ -110,7 +110,7 @@ public class OldOldChunkProviderTropics implements ChunkSource {
                         //setChunkState(chunk, x, i, z, waterState);
                     }
 
-                } else if (biome == BiomeListener.TROPICS_DEEP_OCEAN.biome) {
+                } else if (biome == OldBiomeListener.TROPICS_DEEP_OCEAN.biome) {
                     if (terrainNoise < -0.5D) {
                         // Readable code for reference:
                         // Invert the sum of the value below -0.5 to be above -0.5 (e.g it will turn -0.6 to -0.4)
@@ -137,11 +137,11 @@ public class OldOldChunkProviderTropics implements ChunkSource {
                         //setChunkState(chunk, x, i, z, waterState);
                     }
 
-                } else if (biome == BiomeListener.TROPICS_ISLAND_BEACH.biome) {
+                } else if (biome == OldBiomeListener.TROPICS_ISLAND_BEACH.biome) {
                     height = height + (int) ((terrainNoise + 0.62D) * -27D);
                     chunk.setBlockState(x, height, z, Tropicraft.purifiedSand.getDefaultState());
 
-                } else if (biome == BiomeListener.TROPICS_ISLAND.biome) {
+                } else if (biome == OldBiomeListener.TROPICS_ISLAND.biome) {
                     height = height + (int) (terrainNoise * -4D);
                     chunk.setBlockState(x, height, z, Block.GRASS_BLOCK.getDefaultState());
 
