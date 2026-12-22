@@ -65,4 +65,12 @@ public class TropicraftBiome extends Biome {
     protected void addWaterMobWithNaturalSpawn(Class<? extends Entity> clazz, int minGroupSize, int maxGroupSize, int weight) {
         this.addWaterEntity(clazz, weight);
     }
+
+    public final int getScaledDownfall() {
+        return (int)(this.downfall * 65536.0F);
+    }
+
+    public final int getScaledTemperature() {
+        return (int)(this.temperature * 65536.0F);
+    }
 }
