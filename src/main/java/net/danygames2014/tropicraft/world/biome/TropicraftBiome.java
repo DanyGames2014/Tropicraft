@@ -6,6 +6,7 @@ import net.minecraft.entity.Entity;
 import net.minecraft.world.biome.Biome;
 
 public class TropicraftBiome extends Biome {
+    public int id;
     public float baseHeight;
     public float heightVariation;
     public float temperature;
@@ -23,6 +24,7 @@ public class TropicraftBiome extends Biome {
     public Block underwaterFillerBlock = Block.DIRT;
     
     public TropicraftBiome(int id) {
+        this.id = id;
         BiomeListener.BY_ID[id] = this;
     }
 
