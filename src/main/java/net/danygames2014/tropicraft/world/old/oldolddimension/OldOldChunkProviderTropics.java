@@ -1,4 +1,4 @@
-package net.danygames2014.tropicraft.world.olddimension;
+package net.danygames2014.tropicraft.world.old.oldolddimension;
 
 import net.danygames2014.tropicraft.Tropicraft;
 import net.danygames2014.tropicraft.init.BiomeListener;
@@ -14,14 +14,14 @@ import net.modificationstation.stationapi.impl.world.chunk.FlattenedChunk;
 
 import java.util.Random;
 
-public class OldChunkProviderTropics implements ChunkSource {
+public class OldOldChunkProviderTropics implements ChunkSource {
     private final World world;
     public Random random;
 
-    private final OldTropiNoiseSampler terrainNoiseSampler;
-    private final OldTropiNoiseSampler riverNoiseSampler;
+    private final OldOldTropiNoiseSampler terrainNoiseSampler;
+    private final OldOldTropiNoiseSampler riverNoiseSampler;
 
-    public OldChunkProviderTropics(World world, long seed, OldTropicsDimension tropicsDimension) {
+    public OldOldChunkProviderTropics(World world, long seed, OldOldTropicsDimension tropicsDimension) {
         this.world = world;
         this.random = new Random(seed);
         this.terrainNoiseSampler = tropicsDimension.terrainNoise;

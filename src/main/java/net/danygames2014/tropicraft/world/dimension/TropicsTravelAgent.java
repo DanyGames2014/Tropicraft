@@ -1,4 +1,4 @@
-package net.danygames2014.tropicraft.world.olddimension;
+package net.danygames2014.tropicraft.world.dimension;
 
 import net.minecraft.entity.Entity;
 import net.minecraft.util.math.MathHelper;

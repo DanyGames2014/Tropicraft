@@ -1,7 +1,7 @@
-package net.danygames2014.tropicraft.world.dimension;
+package net.danygames2014.tropicraft.world.old.olddimension;
 
 import net.danygames2014.tropicraft.init.BiomeListener;
-import net.danygames2014.tropicraft.world.biome.TropiBiome;
+import net.danygames2014.tropicraft.world.old.biome.OldTropiBiome;
 import net.minecraft.util.math.ChunkPos;
 import net.minecraft.world.World;
 import net.minecraft.world.biome.Biome;
@@ -9,16 +9,16 @@ import net.minecraft.world.biome.source.BiomeSource;
 
 import java.util.Arrays;
 
-public class TropicsBiomeSource extends BiomeSource {
-    public TropicsDimension tropicsDimension;
+public class OldTropicsBiomeSource extends BiomeSource {
+    public OldTropicsDimension tropicsDimension;
     
-    public TropiNoiseSampler2D continentalNoise;
-    public TropiNoiseSampler2D erosionNoise;
-    public TropiNoiseSampler2D peaksValleysNoise;
-    public TropiNoiseSampler2D riverNoise;
-    public TropiNoiseSampler2D biomeNoise;
+    public OldTropiNoiseSampler2D continentalNoise;
+    public OldTropiNoiseSampler2D erosionNoise;
+    public OldTropiNoiseSampler2D peaksValleysNoise;
+    public OldTropiNoiseSampler2D riverNoise;
+    public OldTropiNoiseSampler2D biomeNoise;
 
-    public TropicsBiomeSource(World world, TropicsDimension tropicsDimension) {
+    public OldTropicsBiomeSource(World world, OldTropicsDimension tropicsDimension) {
         super(world);
         this.tropicsDimension = tropicsDimension;
         
@@ -50,7 +50,7 @@ public class TropicsBiomeSource extends BiomeSource {
     double lowest = Double.MAX_VALUE;
     double highest = Double.MIN_VALUE;
     
-    public TropiBiome getTropiBiome(int x, int z, double c, double e, double riv) {
+    public OldTropiBiome getTropiBiome(int x, int z, double c, double e, double riv) {
         // River
         if (c > -0.1 && riv < 0.06D) {
             // River Bed

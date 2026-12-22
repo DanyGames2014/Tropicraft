@@ -1,18 +1,18 @@
-package net.danygames2014.tropicraft.world.olddimension;
+package net.danygames2014.tropicraft.world.old.oldolddimension;
 
 import net.danygames2014.tropicraft.util.PerlinNoise2D;
 import net.minecraft.util.math.noise.NoiseSampler;
 
 import java.util.Random;
 
-public class OldTropiNoiseSampler extends NoiseSampler {
+public class OldOldTropiNoiseSampler extends NoiseSampler {
     private final PerlinNoise2D sampler;
 
-    public OldTropiNoiseSampler(Random random, int octaves) {
+    public OldOldTropiNoiseSampler(Random random, int octaves) {
         this(random, octaves, 0.5D, 2.0D);
     }
 
-    public OldTropiNoiseSampler(Random random, int octaves, double persistence, double lacunarity) {
+    public OldOldTropiNoiseSampler(Random random, int octaves, double persistence, double lacunarity) {
         this.sampler = new PerlinNoise2D(random.nextLong(), octaves, persistence, lacunarity);
     }
 

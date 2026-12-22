@@ -1,4 +1,4 @@
-package net.danygames2014.tropicraft.world.olddimension;
+package net.danygames2014.tropicraft.world.old.oldolddimension;
 
 import net.danygames2014.tropicraft.init.BiomeListener;
 import net.minecraft.util.math.ChunkPos;
@@ -8,12 +8,12 @@ import net.minecraft.world.biome.source.BiomeSource;
 
 import java.util.Arrays;
 
-public class OldTropicsBiomeSource extends BiomeSource {
-    private final OldTropiNoiseSampler terrainNoise;
-    private final OldTropiNoiseSampler landBiomeNoise;
-    private final OldTropiNoiseSampler riverNoise;
+public class OldOldTropicsBiomeSource extends BiomeSource {
+    private final OldOldTropiNoiseSampler terrainNoise;
+    private final OldOldTropiNoiseSampler landBiomeNoise;
+    private final OldOldTropiNoiseSampler riverNoise;
     
-    public OldTropicsBiomeSource(World world, OldTropicsDimension tropicsDimension) {
+    public OldOldTropicsBiomeSource(World world, OldOldTropicsDimension tropicsDimension) {
         super(world);
         terrainNoise = tropicsDimension.terrainNoise;
         landBiomeNoise = tropicsDimension.landBiomeNoise;

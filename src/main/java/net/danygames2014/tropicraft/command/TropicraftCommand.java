@@ -3,7 +3,7 @@ package net.danygames2014.tropicraft.command;
 import com.matthewperiut.retrocommands.api.Command;
 import com.matthewperiut.retrocommands.util.SharedCommandSource;
 import net.danygames2014.tropicraft.Tropicraft;
-import net.danygames2014.tropicraft.world.olddimension.TropicsTravelAgent;
+import net.danygames2014.tropicraft.world.dimension.TropicsTravelAgent;
 import net.modificationstation.stationapi.api.world.dimension.DimensionHelper;
 
 import java.util.ArrayList;
@@ -27,6 +27,15 @@ public class TropicraftCommand implements Command {
                 DimensionHelper.switchDimension(
                         sharedCommandSource.getPlayer(),
                         Tropicraft.NAMESPACE.id("old_tropics"),
+                        1,
+                        new TropicsTravelAgent()
+                );
+            }
+
+            if (args[1].equalsIgnoreCase("driftoldold")) {
+                DimensionHelper.switchDimension(
+                        sharedCommandSource.getPlayer(),
+                        Tropicraft.NAMESPACE.id("old_old_tropics"),
                         1,
                         new TropicsTravelAgent()
                 );

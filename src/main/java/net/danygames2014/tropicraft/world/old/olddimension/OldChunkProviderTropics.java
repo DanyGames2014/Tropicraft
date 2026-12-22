@@ -1,9 +1,9 @@
-package net.danygames2014.tropicraft.world.dimension;
+package net.danygames2014.tropicraft.world.old.olddimension;
 
 import net.danygames2014.tropicraft.init.BiomeListener;
 import net.danygames2014.tropicraft.util.MathHelper;
 import net.danygames2014.tropicraft.util.Spline;
-import net.danygames2014.tropicraft.world.biome.TropiBiome;
+import net.danygames2014.tropicraft.world.old.biome.OldTropiBiome;
 import net.minecraft.block.Block;
 import net.minecraft.client.gui.screen.LoadingDisplay;
 import net.minecraft.world.World;
@@ -16,9 +16,9 @@ import net.modificationstation.stationapi.impl.world.chunk.FlattenedChunk;
 
 import java.util.Random;
 
-public class ChunkProviderTropics implements ChunkSource {
+public class OldChunkProviderTropics implements ChunkSource {
     private final World world;
-    private final TropicsBiomeSource biomeSource;
+    private final OldTropicsBiomeSource biomeSource;
     public Random random;
 
     public Spline heightSpline = new Spline();
@@ -26,17 +26,17 @@ public class ChunkProviderTropics implements ChunkSource {
     public Spline erosionSpline = new Spline();
     public Spline pvSpline = new Spline();
 
-    public TropiNoiseSampler2D continentalNoise;
-    public TropiNoiseSampler2D erosionNoise;
-    public TropiNoiseSampler2D peaksValleysNoise;
-    public TropiNoiseSampler2D riverNoise;
-    public TropiNoiseSampler2D biomeNoise;
+    public OldTropiNoiseSampler2D continentalNoise;
+    public OldTropiNoiseSampler2D erosionNoise;
+    public OldTropiNoiseSampler2D peaksValleysNoise;
+    public OldTropiNoiseSampler2D riverNoise;
+    public OldTropiNoiseSampler2D biomeNoise;
 
-    public TropiNoiseSampler3D terrainNoise;
+    public OldTropiNoiseSampler3D terrainNoise;
 
-    public ChunkProviderTropics(World world, long seed, TropicsDimension tropicsDimension) {
+    public OldChunkProviderTropics(World world, long seed, OldTropicsDimension tropicsDimension) {
         this.world = world;
-        this.biomeSource = (TropicsBiomeSource) tropicsDimension.biomeSource;
+        this.biomeSource = (OldTropicsBiomeSource) tropicsDimension.biomeSource;
         this.random = new Random(seed);
 
         this.continentalNoise = tropicsDimension.continentalNoise;
@@ -191,7 +191,7 @@ public class ChunkProviderTropics implements ChunkSource {
             
             // Mainland (1.0 to 0.0)
             if (c > 0.0D) {
-                TropiBiome tropiBiome = biomeSource.getTropiBiome(x,z,c,e,riv);
+                OldTropiBiome tropiBiome = biomeSource.getTropiBiome(x,z,c,e,riv);
                 
                 if (tropiBiome == BiomeListener.TROPICS_RIVER && y >= 68) {
                     if (surface) {
