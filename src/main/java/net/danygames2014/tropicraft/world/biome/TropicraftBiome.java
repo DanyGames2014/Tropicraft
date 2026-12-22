@@ -11,9 +11,9 @@ public class TropicraftBiome extends Biome {
     public float heightVariation;
     public float temperature;
     public float downfall;
-    public Block surfaceBlock;
-    public Block soilBlock;
-
+    
+    public Block surfaceBlock = Block.GRASS_BLOCK;
+    public Block soilBlock = Block.DIRT;
     public Block beachTopBlock = Block.SAND;
     public Block beachFillerBlock = Block.SANDSTONE;
     public boolean beachLayerLowered = false;
@@ -30,6 +30,16 @@ public class TropicraftBiome extends Biome {
 
     public TropicraftBiome setBiomeName(String name) {
         this.setName(name);
+        return this;
+    }
+
+    public TropicraftBiome setSurfaceBlock(Block surfaceBlock) {
+        this.surfaceBlock = surfaceBlock;
+        return this;
+    }
+
+    public TropicraftBiome setSoilBlock(Block soilBlock) {
+        this.soilBlock = soilBlock;
         return this;
     }
     
