@@ -55,14 +55,14 @@ public class BiomeCache {
 
     }
 
-    public Biome[] getBiomes(int x, int z) {
+    public TropicraftBiome[] getBiomes(int x, int z) {
         return this.getEntry(x, z).biomes;
     }
 
     public class Entry {
         public float[] temperatures = new float[256];
         public float[] downfalls = new float[256];
-        public Biome[] biomes = new Biome[256];
+        public TropicraftBiome[] biomes = new TropicraftBiome[256];
         public int chunkX;
         public int chunkZ;
         public long timeOfCreation;

@@ -24,7 +24,7 @@ public class TropicsBiomeSource extends BiomeSource {
 
     private BiomeCache cache = new BiomeCache(this);
 
-    public Biome[] field_4195_d;
+    public TropicraftBiome[] field_4195_d;
     public float[] field_40541_b;
 
     public TropicsBiomeSource(World world) {
@@ -80,10 +80,10 @@ public class TropicsBiomeSource extends BiomeSource {
         return temperatures;
     }
 
-    public Biome[] getNoiseBiomes(Biome[] noiseBiomes, int x, int z, int sizeX, int sizeZ) {
+    public TropicraftBiome[] getNoiseBiomes(TropicraftBiome[] noiseBiomes, int x, int z, int sizeX, int sizeZ) {
         IntCache.next();
         if (noiseBiomes == null || noiseBiomes.length < sizeX * sizeZ) {
-            noiseBiomes = new Biome[sizeX * sizeZ];
+            noiseBiomes = new TropicraftBiome[sizeX * sizeZ];
         }
 
         int[] is = this.noiseBiomes.getArea(x, z, sizeX, sizeZ);
@@ -104,18 +104,18 @@ public class TropicsBiomeSource extends BiomeSource {
         return this.field_4195_d;
     }
 
-    public Biome[] getBiomes(Biome[] biomes, int x, int z, int sizeX, int sizeZ) {
+    public TropicraftBiome[] getBiomes(TropicraftBiome[] biomes, int x, int z, int sizeX, int sizeZ) {
         return this.getBiomes(biomes, x, z, sizeX, sizeZ, true);
     }
 
-    public Biome[] getBiomes(Biome[] biomes, int x, int z, int sizeX, int sizeZ, boolean useCache) {
+    public TropicraftBiome[] getBiomes(TropicraftBiome[] biomes, int x, int z, int sizeX, int sizeZ, boolean useCache) {
         IntCache.next();
         if (biomes == null || biomes.length < sizeX * sizeZ) {
-            biomes = new Biome[sizeX * sizeZ];
+            biomes = new TropicraftBiome[sizeX * sizeZ];
         }
 
         if (useCache && sizeX == 16 && sizeZ == 16 && (x & 15) == 0 && (z & 15) == 0) {
-            Biome[] biomes7 = this.cache.getBiomes(x, z);
+            TropicraftBiome[] biomes7 = this.cache.getBiomes(x, z);
             System.arraycopy(biomes7, 0, biomes, 0, sizeX * sizeZ);
             return biomes;
         } else {
@@ -179,12 +179,28 @@ public class TropicsBiomeSource extends BiomeSource {
     // Vanilla overrides
     @Override
     public Biome[] getBiomesInArea(int x, int z, int width, int depth) {
+        // TODO: fix this more properly
+        biomes = new Biome[width * depth];
+
+        this.temperatureMap = new double[width * depth];
+        this.downfallMap = new double[width * depth];
+        this.weirdnessMap = new double[width * depth];
+
+        for(int i = 0; i < biomes.length; i++){
+            biomes[i] = Biome.PLAINS;
+
+            temperatureMap[i] = 1f;
+            downfallMap[i] = 1f;
+            weirdnessMap[i] = 1f;
+        }
+
         return this.getBiomes(null, x, z, width, depth);
     }
 
+    // TODO: check if I need to pass the biomes array or not
     @Override
     public Biome[] getBiomesInArea(Biome[] biomes, int x, int z, int width, int depth) {
-        return this.getBiomes(biomes, x, z, width, depth);
+        return this.getBiomes(null, x, z, width, depth);
     }
 
     @Override

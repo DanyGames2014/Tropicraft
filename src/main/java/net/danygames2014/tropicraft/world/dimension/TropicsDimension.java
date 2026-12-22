@@ -1,5 +1,7 @@
 package net.danygames2014.tropicraft.world.dimension;
 
+import net.danygames2014.tropicraft.world.biome.source.TropicsBiomeSource;
+import net.danygames2014.tropicraft.world.chunk.TropicsChunkGenerator;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.EnvironmentInterface;
 import net.minecraft.world.chunk.ChunkSource;
@@ -27,12 +29,11 @@ public class TropicsDimension extends Dimension implements TravelMessageProvider
     // Worldgen
     @Override
     protected void initBiomeSource() {
-        // TODO
+        biomeSource = new TropicsBiomeSource(world);
     }
 
     @Override
     public ChunkSource createChunkGenerator() {
-        // TODO
-        return null;
+        return new TropicsChunkGenerator(world, world.getSeed());
     }
 }

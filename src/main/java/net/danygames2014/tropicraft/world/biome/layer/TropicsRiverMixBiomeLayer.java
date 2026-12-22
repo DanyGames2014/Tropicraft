@@ -21,7 +21,7 @@ public class TropicsRiverMixBiomeLayer extends BiomeLayer{
 
     @Override
     public int[] getArea(int x, int z, int sizeX, int sizeZ) {
-        int[] ai = this.parent.getArea(x, z, sizeX, sizeZ);
+        int[] ai = this.layer.getArea(x, z, sizeX, sizeZ);
         int[] ai1 = this.river.getArea(x, z, sizeX, sizeZ);
         int[] ai2 = IntCache.get(sizeX * sizeZ);
 
