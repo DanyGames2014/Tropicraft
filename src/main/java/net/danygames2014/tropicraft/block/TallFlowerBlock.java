@@ -57,12 +57,17 @@ public class TallFlowerBlock extends TemplateBlock {
     }
 
     @Override
-    public boolean canPlaceAt(World world, int x, int y, int z, int side) {
+    public boolean canPlaceAt(World world, int x, int y, int z) {
+        if (!super.canPlaceAt(world, x, y, z)) {
+            return false;
+        }
+        
         if (!world.getBlockState(x, y + 1, z).isAir()) {
             return false;
         }
+        
         // This is only for placing, not growing
-        return world.getBlockState(x, y - 1, z).isIn(TagKey.of(BlockRegistry.INSTANCE.getKey(), Tropicraft.NAMESPACE.id("flower_grows_on")));
+        return world.getBlockState(x, y - 1, z).isIn(TagKey.of(BlockRegistry.INSTANCE.getKey(), Tropicraft.NAMESPACE.id("flower_grows_on")), world, x, y - 1, z);
     }
 
     @Override
@@ -84,7 +89,7 @@ public class TallFlowerBlock extends TemplateBlock {
         if (world.getBlockState(x, y, z).isOf(this) && world.getBlockState(x, y, z).get(FLOWER_HALF) == FlowerHalf.TOP) {
             return world.getBlockState(x, y - 1, z).isOf(this) && world.getBlockState(x, y - 1, z).get(FLOWER_HALF) == FlowerHalf.BOTTOM;
         } else if (world.getBlockState(x, y, z).isOf(this) && world.getBlockState(x, y, z).get(FLOWER_HALF) == FlowerHalf.BOTTOM) {
-            return world.getBlockState(x, y - 1, z).isIn(TagKey.of(BlockRegistry.INSTANCE.getKey(), Tropicraft.NAMESPACE.id("flower_grows_on")));
+            return world.getBlockState(x, y - 1, z).isIn(TagKey.of(BlockRegistry.INSTANCE.getKey(), Tropicraft.NAMESPACE.id("flower_grows_on")), world, x, y - 1, z);
         }
         return false;
     }

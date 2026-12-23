@@ -113,6 +113,9 @@ item.tropicraft.lemon.name=Lemon
 item.tropicraft.lime.name=Lime
 item.tropicraft.orange.name=Orange
 
+## Farming
+item.tropicraft.fertilizer.name=Fertilizer
+
 ## Frog
 item.tropicraft.frog_leg.name=Frog Leg
 item.tropicraft.cooked_frog_leg.name=Cooked Frog Leg

@@ -145,7 +145,7 @@ public class Tropicraft {
     public static Item frogLeg;
     public static Item cookedFrogLeg;
     public static Item pinaColada;
-    // TODO: Fertilizer
+    public static Item fertilizer;
 
     // Mob Drops
     public static Item poisonousFrogSkin;
@@ -291,6 +291,9 @@ public class Tropicraft {
         lemon = new TemplateFoodItem(NAMESPACE.id("lemon"), 4, false).setMaxCount(4);
         lime = new TemplateFoodItem(NAMESPACE.id("lime"), 4, false).setMaxCount(4);
         orange = new TemplateFoodItem(NAMESPACE.id("orange"), 4, false).setMaxCount(4);
+        
+        // Farming
+        fertilizer = new FertilizerItem(NAMESPACE.id("fertilizer"));
 
         // Beach Equipment
         colorCloner = new ColorClonerItem(NAMESPACE.id("color_cloner")).setTranslationKey(NAMESPACE, "color_cloner");

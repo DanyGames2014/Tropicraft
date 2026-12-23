@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients":
+  [
+    {
+      "item": "tropicraft:magic_mushroom"
+    },
+    {
+      "item": "tropicraft:croton"
+    }
+  ],
+  "result": {
+    "item": "tropicraft:fertilizer",
+    "count": 3
+  }
+}

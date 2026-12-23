@@ -59,9 +59,17 @@ public class PineappleBlock extends TemplateBlock {
     }
 
     @Override
-    public boolean canPlaceAt(World world, int x, int y, int z, int side) {
+    public boolean canPlaceAt(World world, int x, int y, int z) {
+        if (!super.canPlaceAt(world, x, y, z)) {
+            return false;
+        }
+
+        if (!world.getBlockState(x, y + 1, z).isAir()) {
+            return false;
+        }
+        
         BlockState stateBelow = world.getBlockState(x, y - 1, z);
-        return stateBelow.isIn(TagKey.of(BlockRegistry.INSTANCE.getKey(), Tropicraft.NAMESPACE.id("can_place_pineapple_on"))) || stateBelow.isIn(TagKey.of(BlockRegistry.INSTANCE.getKey(), Tropicraft.NAMESPACE.id("chopping_blocks")));
+        return stateBelow.isIn(TagKey.of(BlockRegistry.INSTANCE.getKey(), Tropicraft.NAMESPACE.id("can_place_pineapple_on")), world, x, y - 1, z) || stateBelow.isIn(TagKey.of(BlockRegistry.INSTANCE.getKey(), Tropicraft.NAMESPACE.id("chopping_blocks")), world, x, y - 1, z);
     }
 
     @Override
@@ -70,7 +78,7 @@ public class PineappleBlock extends TemplateBlock {
     }
 
     protected final void checkValidPlacement(World world, int x, int y, int z) {
-        if (world.getBlockState(x, y - 1, z).isIn(TagKey.of(BlockRegistry.INSTANCE.getKey(), Tropicraft.NAMESPACE.id("chopping_blocks")))) {
+        if (world.getBlockState(x, y - 1, z).isIn(TagKey.of(BlockRegistry.INSTANCE.getKey(), Tropicraft.NAMESPACE.id("chopping_blocks")), world, x, y - 1, z)) {
             return;
         }
 
@@ -84,7 +92,7 @@ public class PineappleBlock extends TemplateBlock {
 
     @Override
     public boolean canGrow(World world, int x, int y, int z) {
-        return world.getBlockState(x, y - 1, z).isIn(TagKey.of(BlockRegistry.INSTANCE.getKey(), Tropicraft.NAMESPACE.id("pineapple_grows_on")));
+        return world.getBlockState(x, y - 1, z).isIn(TagKey.of(BlockRegistry.INSTANCE.getKey(), Tropicraft.NAMESPACE.id("pineapple_grows_on")), world, x, y - 1, z);
     }
 
     @Override
