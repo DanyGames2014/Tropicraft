@@ -36,4 +36,9 @@ public class TropicsDimension extends Dimension implements TravelMessageProvider
     public ChunkSource createChunkGenerator() {
         return new TropicsChunkGenerator(world, world.getSeed());
     }
+
+    @Override
+    public int getHeight() {
+        return 256;
+    }
 }

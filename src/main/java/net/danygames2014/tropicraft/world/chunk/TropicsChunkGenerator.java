@@ -17,11 +17,11 @@ import java.util.Random;
 
 public class TropicsChunkGenerator implements ChunkSource {
 
-    private Random random;
-    private PerlinNoise noiseGen1;
-    private PerlinNoise noiseGen2;
-    private PerlinNoise noiseGen3;
-    private PerlinNoise noiseGen4;
+    private final Random random;
+    private final PerlinNoise noiseGen1;
+    private final PerlinNoise noiseGen2;
+    private final PerlinNoise noiseGen3;
+    private final PerlinNoise noiseGen4;
     public PerlinNoise noiseGen5;
     public PerlinNoise noiseGen6;
 
@@ -38,6 +38,10 @@ public class TropicsChunkGenerator implements ChunkSource {
     double[] noise6;
     float[] biomeWeights;
 
+    private final int minY;
+    private final int maxY;
+    private final int height;
+
     public TropicsChunkGenerator(World world, long seed) {
         this.world = world;
         this.random = new Random(seed);
@@ -48,53 +52,61 @@ public class TropicsChunkGenerator implements ChunkSource {
         this.noiseGen4 = new PerlinNoise(this.random, 4);
         this.noiseGen5 = new PerlinNoise(this.random, 10);
         this.noiseGen6 = new PerlinNoise(this.random, 16);
+
+        this.minY = world.dimension.getBottomY();
+        this.maxY = world.dimension.getTopY();
+        this.height = world.dimension.getHeight();
     }
 
     public void buildTerrain(int chunkX, int chunkZ, int[] blocks) {
-        int i4 = 4;
-        int j5 = 16;
-        int k6 = 63;
-        int l7 = i4 + 1;
-        int m8 = 17;
-        int n9 = i4 + 1;
-        this.biomesForGeneration = ((TropicsBiomeSource)this.world.dimension.biomeSource).getNoiseBiomes(this.biomesForGeneration, chunkX * 4 - 2, chunkZ * 4 - 2, l7 + 5, n9 + 5);
-        this.heightMap = this.generateHeightMap(this.heightMap, chunkX * i4, 0, chunkZ * i4, l7, m8, n9);
+        int horizontalCells = 4;
+        int verticalCells = Math.max(1, (this.height + 7) / 8);
+        int seaLevel = 63;
+        int noiseSizeX = horizontalCells + 1;
+        int noiseSizeY = verticalCells + 1;
+        int noiseSizeZ = horizontalCells + 1;
+        this.biomesForGeneration = ((TropicsBiomeSource)this.world.dimension.biomeSource).getNoiseBiomes(this.biomesForGeneration, chunkX * 4 - 2, chunkZ * 4 - 2, noiseSizeX + 5, noiseSizeZ + 5);
+        this.heightMap = this.generateHeightMap(this.heightMap, chunkX * horizontalCells, 0, chunkZ * horizontalCells, noiseSizeX, noiseSizeY, noiseSizeZ);
 
-        for(int o10 = 0; o10 < i4; ++o10) {
-            for(int p11 = 0; p11 < i4; ++p11) {
-                for(int q12 = 0; q12 < j5; ++q12) {
-                    double d = 0.125F;
-                    double e = this.heightMap[((o10) * n9 + p11) * m8 + q12];
-                    double f = this.heightMap[((o10) * n9 + p11 + 1) * m8 + q12];
-                    double g = this.heightMap[((o10 + 1) * n9 + p11) * m8 + q12];
-                    double h = this.heightMap[((o10 + 1) * n9 + p11 + 1) * m8 + q12];
-                    double i18 = (this.heightMap[((o10) * n9 + p11) * m8 + q12 + 1] - e) * d;
-                    double j19 = (this.heightMap[((o10) * n9 + p11 + 1) * m8 + q12 + 1] - f) * d;
-                    double k20 = (this.heightMap[((o10 + 1) * n9 + p11) * m8 + q12 + 1] - g) * d;
-                    double l21 = (this.heightMap[((o10 + 1) * n9 + p11 + 1) * m8 + q12 + 1] - h) * d;
+        for(int cellX = 0; cellX < horizontalCells; ++cellX) {
+            for(int cellZ = 0; cellZ < horizontalCells; ++cellZ) {
+                for(int cellY = 0; cellY < verticalCells; ++cellY) {
+                    double d = 0.125D;
+                    double e = this.heightMap[((cellX) * noiseSizeZ + cellZ) * noiseSizeY + cellY];
+                    double f = this.heightMap[((cellX) * noiseSizeZ + cellZ + 1) * noiseSizeY + cellY];
+                    double g = this.heightMap[((cellX + 1) * noiseSizeZ + cellZ) * noiseSizeY + cellY];
+                    double h = this.heightMap[((cellX + 1) * noiseSizeZ + cellZ + 1) * noiseSizeY + cellY];
+                    double i18 = (this.heightMap[((cellX) * noiseSizeZ + cellZ) * noiseSizeY + cellY + 1] - e) * d;
+                    double j19 = (this.heightMap[((cellX) * noiseSizeZ + cellZ + 1) * noiseSizeY + cellY + 1] - f) * d;
+                    double k20 = (this.heightMap[((cellX + 1) * noiseSizeZ + cellZ) * noiseSizeY + cellY + 1] - g) * d;
+                    double l21 = (this.heightMap[((cellX + 1) * noiseSizeZ + cellZ + 1) * noiseSizeY + cellY + 1] - h) * d;
 
-                    for(int r22 = 0; r22 < 8; ++r22) {
-                        double m23 = 0.25F;
+                    int maxSubY = Math.min(8, this.height - cellY * 8);
+                    for(int subY = 0; subY < maxSubY; ++subY) {
+                        double m23 = 0.25D;
                         double n24 = e;
                         double o25 = f;
                         double p26 = (g - e) * m23;
                         double q27 = (h - f) * m23;
 
-                        for(int s28 = 0; s28 < 4; ++s28) {
-                            int t29 = (s28 + o10 * 4) << 11 | (p11 * 4) << 7 | (q12 * 8 + r22);
-                            int u = 128;
-                            t29 -= u;
+                        int yOffset = cellY * 8 + subY;
+                        int worldY = this.minY + yOffset;
+
+                        for(int subX = 0; subX < 4; ++subX) {
                             double r31 = 0.25F;
                             double t33 = (o25 - n24) * r31;
                             double s32 = n24 - t33;
 
-                            for(int v = 0; v < 4; ++v) {
+                            int x = cellX * 4 + subX;
+                            for(int subZ = 0; subZ < 4; ++subZ) {
+                                int z = cellZ * 4 + subZ;
+                                int index = ((x << 4) | z) * this.height + yOffset;
                                 if ((s32 += t33) > (double)0.0F) {
-                                    blocks[t29 += u] = (byte) Block.STONE.id;
-                                } else if (q12 * 8 + r22 < k6) {
-                                    blocks[t29 += u] = (byte)Block.WATER.id;
+                                    blocks[index] = Block.STONE.id;
+                                } else if (worldY < seaLevel) {
+                                    blocks[index] = Block.WATER.id;
                                 } else {
-                                    blocks[t29 += u] = 0;
+                                    blocks[index] = 0;
                                 }
                             }
 
@@ -114,70 +126,69 @@ public class TropicsChunkGenerator implements ChunkSource {
     }
 
     public void buildSurfaces(int chunkX, int chunkZ, int[] blocks, Biome[] biomes) {
-        int a = -1;
+        int depth = -1;
 //        water = Block.WATER.id;
 //        water = mod_tropicraft.waterStillTropics.id;
-        boolean flag = false;
-        int k = 63;
-        double d = 0.03125;
+        boolean isBeach = false;
+        int seaLevel = 63;
 
-        for (int l = 0; l < 16; l++) {
-            for (int i1 = 0; i1 < 16; i1++) {
-                TropicraftBiome biome = (TropicraftBiome) biomes[i1 + l * 16];
-                int k1 = -1;
-                int top = biome.surfaceBlock.id;
-                int filler = biome.soilBlock.id;
-                int btop = biome.beachTopBlock.id;
-                int bfiller = biome.beachFillerBlock.id;
-                boolean bdrop = biome.beachLayerLowered;
+        for (int x = 0; x < 16; x++) {
+            for (int z = 0; z < 16; z++) {
+                TropicraftBiome biome = (TropicraftBiome) biomes[z + x * 16];
+                int surfaceBlock = biome.surfaceBlock.id;
+                int fillerBlock = biome.soilBlock.id;
+                int beachSurfaceBlock = biome.beachTopBlock.id;
+                int beachFillerBlock = biome.beachFillerBlock.id;
                 int sandDepth = this.random.nextInt(2) + 2;
+                int columnBase = ((x << 4) | z) * this.height;
 
-                for (int l1 = 127; l1 >= 0; l1--) {
-                    int i2 = (i1 * 16 + l) * 128 + l1;
-                    int block = blocks[i2];
-                    if (l1 <= 0) {
-                        blocks[i2] = (byte)Block.BEDROCK.id;
-                    } else if (block == 0 || block == (byte)(Block.WATER.id)) {
-                        a = 0;
-                    } else if (a >= 0 && a < 5) {
-                        int blockUsed = (byte)Block.STONE.id;
-                        if (a == 0 && l1 < 66) {
-                            flag = true;
+                for (int yOffset = this.height - 1; yOffset >= 0; yOffset--) {
+                    int worldY = this.minY + yOffset;
+                    int index = columnBase + yOffset;
+                    int block = blocks[index];
+                    if (yOffset == 0) {
+                        blocks[index] = Block.BEDROCK.id;
+                    } else if (block == 0 || block == Block.WATER.id) {
+                        depth = 0;
+                    } else if (depth >= 0 && depth < 5) {
+                        int blockUsed;
+                        if (depth == 0 && worldY < seaLevel + 3) {
+                            isBeach = true;
                         }
 
-                        if (flag) {
-                            if (btop != Block.SAND.id) {
-                                if (a == 0) {
-                                    blockUsed = btop;
-                                } else if (a < 5) {
-                                    blockUsed = bfiller;
+                        if (isBeach) {
+                            if (beachSurfaceBlock != Block.SAND.id) {
+                                if (depth == 0) {
+                                    blockUsed = beachSurfaceBlock;
+                                } else {
+                                    blockUsed = beachFillerBlock;
                                 }
-                            } else if (a < sandDepth) {
-                                blockUsed = btop;
-                            } else if (a < 5) {
-                                blockUsed = bfiller;
+                            } else if (depth < sandDepth) {
+                                blockUsed = beachSurfaceBlock;
+                            } else {
+                                blockUsed = beachFillerBlock;
                             }
-                        } else if (top != Block.SAND.id) {
-                            if (a == 0) {
-                                blockUsed = top;
-                            } else if (a < 5) {
-                                blockUsed = filler;
+                        } else if (surfaceBlock != Block.SAND.id) {
+                            if (depth == 0) {
+                                blockUsed = surfaceBlock;
+                            } else {
+                                blockUsed = fillerBlock;
                             }
-                        } else if (a < sandDepth) {
-                            blockUsed = top;
-                        } else if (a < 5) {
-                            blockUsed = filler;
+                        } else if (depth < sandDepth) {
+                            blockUsed = surfaceBlock;
+                        } else {
+                            blockUsed = fillerBlock;
                         }
 
-                        blocks[i2] = blockUsed;
-                        a++;
+                        blocks[index] = blockUsed;
+                        depth++;
                     } else {
-                        flag = false;
-                        a = -1;
+                        isBeach = false;
+                        depth = -1;
                     }
                 }
 
-                a = -1;
+                depth = -1;
             }
         }
 
@@ -201,13 +212,12 @@ public class TropicsChunkGenerator implements ChunkSource {
 
         double d = 684.412;
         double e = 684.412;
-        this.noise5 = this.noiseGen5.getRegion(this.noise5, x, z, sizeX, sizeZ, 1.121, 1.121, 0.5F);
-        this.noise6 = this.noiseGen6.getRegion(this.noise6, x, z, sizeX, sizeZ, 200.0F, 200.0F, 0.5F);
-        this.noise3 = this.noiseGen3.getRegion(this.noise3, x, y, z, sizeX, sizeY, sizeZ, d / (double)80.0F, e / (double)30.0F, d / (double)80.0F);
+        this.noise5 = this.noiseGen5.getRegion(this.noise5, x, z, sizeX, sizeZ, 1.121, 1.121, 0.5);
+        this.noise6 = this.noiseGen6.getRegion(this.noise6, x, z, sizeX, sizeZ, 200.0, 200.0, 0.5);
+        this.noise3 = this.noiseGen3.getRegion(this.noise3, x, y, z, sizeX, sizeY, sizeZ, d / 80.0, e / 30.0, d / 80.0);
         this.noise1 = this.noiseGen1.getRegion(this.noise1, x, y, z, sizeX, sizeY, sizeZ, d, e / 20.0, d);
         this.noise2 = this.noiseGen2.getRegion(this.noise2, x, y, z, sizeX, sizeY, sizeZ, d, e, d);
-        z = 0;
-        x = 0;
+
         int k13 = 0;
         int l14 = 0;
 
@@ -237,38 +247,38 @@ public class TropicsChunkGenerator implements ChunkSource {
                 h18 /= i19;
                 g17 = g17 * 0.9F + 0.1F;
                 h18 = (h18 * 4.0F - 1.0F) / 8.0F;
-                double f23 = this.noise6[l14] / (double)8000.0F;
-                if (f23 < (double)0.0F) {
+                double f23 = this.noise6[l14] / 8000.0D;
+                if (f23 < 0.0D) {
                     f23 = -f23 * 0.3;
                 }
 
-                f23 = f23 * (double)3.0F - (double)2.0F;
-                if (f23 < (double)0.0F) {
-                    f23 /= 2.0F;
-                    if (f23 < (double)-1.0F) {
-                        f23 = -1.0F;
+                f23 = f23 * 3.0D - 2.0D;
+                if (f23 < 0.0D) {
+                    f23 /= 2.0D;
+                    if (f23 < -1.0D) {
+                        f23 = -1.0D;
                     }
 
                     f23 /= 1.4;
-                    f23 /= 2.0F;
+                    f23 /= 2.0D;
                 } else {
-                    if (f23 > (double)1.0F) {
-                        f23 = 1.0F;
+                    if (f23 > 1.0D) {
+                        f23 = 1.0D;
                     }
 
-                    f23 /= 8.0F;
+                    f23 /= 8.0D;
                 }
 
                 ++l14;
 
                 for(int r = 0; r < sizeY; ++r) {
-                    double g28 = h18;
+                    double sampleY = (this.minY + r * 8.0D - this.minY) / 8.0D;
+
+                    double g28 = h18 + f23 * 0.2D;
                     double h29 = g17;
-                    g28 += f23 * 0.2;
-                    g28 = g28 * (double)sizeY / (double)16.0F;
-                    double i30 = (double)sizeY / (double)2.0F + g28 * (double)4.0F;
-                    double j31 = 0.0F;
-                    double k32 = ((double)r - i30) * (double)12.0F * (double)128.0F / (double)128.0F / h29;
+                    g28 = g28 * (this.height / 128.0D);
+                    double i30 = 8.5D + g28 * 4.0D;
+                    double k32 = (sampleY - i30) * 12.0D / h29;
                     if (k32 < (double)0.0F) {
                         k32 *= 4.0F;
                     }
@@ -276,6 +286,8 @@ public class TropicsChunkGenerator implements ChunkSource {
                     double l33 = this.noise1[k13] / (double)512.0F;
                     double m34 = this.noise2[k13] / (double)512.0F;
                     double n35 = (this.noise3[k13] / (double)10.0F + (double)1.0F) / (double)2.0F;
+
+                    double j31;
                     if (n35 < (double)0.0F) {
                         j31 = l33;
                     } else if (n35 > (double)1.0F) {
@@ -308,12 +320,12 @@ public class TropicsChunkGenerator implements ChunkSource {
     @Override
     public Chunk getChunk(int chunkX, int chunkZ) {
         this.random.setSeed((long)chunkX * 341873128712L + (long)chunkZ * 132897987541L);
-        int[] bs = new int[65536];
+        int[] bs = new int[16 * 16 * this.height];
         this.buildTerrain(chunkX, chunkZ, bs);
         this.biomesForGeneration = ((TropicsBiomeSource)this.world.dimension.biomeSource).getBiomes(this.biomesForGeneration, chunkX * 16, chunkZ * 16, 16, 16);
         this.buildSurfaces(chunkX, chunkZ, bs, this.biomesForGeneration);
         TropicsFlattenedChunk chunk = new TropicsFlattenedChunk(world, chunkX, chunkZ);
-        chunk.fromLegacy(bs);
+        chunk.fromLegacy(bs, this.minY, this.height);
         chunk.populateHeightMap();
         return chunk;
     }
