@@ -30,6 +30,10 @@ public class FlammableRegisterListener {
         event.addBurnable(Tropicraft.palmFence.id, 5, 20);
         event.addBurnable(Tropicraft.palmFenceGate.id, 5, 20);
         
-        //event.addBurnable(Tropicraft.fruitTreeLeaves.id, 30, 60);
+        event.addBurnable(Tropicraft.fruitTreeLeaves.id, 30, 60);
+        event.addBurnable(Tropicraft.grapefruitTreeLeaves.id, 30, 60);
+        event.addBurnable(Tropicraft.lemonTreeLeaves.id, 30, 60);
+        event.addBurnable(Tropicraft.limeTreeLeaves.id, 30, 60);
+        event.addBurnable(Tropicraft.orangeTreeLeaves.id, 30, 60);
     }
 }
