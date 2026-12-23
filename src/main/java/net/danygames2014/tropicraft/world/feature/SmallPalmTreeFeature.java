@@ -15,12 +15,12 @@ public class SmallPalmTreeFeature extends Feature {
 
     public TreeStructure structure;
 
-    public SmallPalmTreeFeature(World world) {
+    public SmallPalmTreeFeature() {
         BlockState palmLog = Tropicraft.palmLog.getDefaultState();
         BlockState palmLeaves = Tropicraft.palmLeaves.getDefaultState();
         BlockState coconut = Tropicraft.coconut.getDefaultState();
 
-        this.structure = new TreeStructure(world, palmLog, CollisionType.DONT_GENERATE);
+        this.structure = new TreeStructure(palmLog, CollisionType.DONT_GENERATE);
 
         // Center Log and Leaf around it
         structure.addBlock(0, 0, 0, palmLog);

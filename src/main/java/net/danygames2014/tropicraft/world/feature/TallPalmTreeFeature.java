@@ -14,12 +14,12 @@ import java.util.Random;
 public class TallPalmTreeFeature extends Feature {
     public TreeStructure structure;
 
-    public TallPalmTreeFeature(World world) {
+    public TallPalmTreeFeature() {
         BlockState palmLog = Tropicraft.palmLog.getDefaultState();
         BlockState palmLeaves = Tropicraft.palmLeaves.getDefaultState();
         BlockState coconut = Tropicraft.coconut.getDefaultState();
 
-        this.structure = new TreeStructure(world, palmLog, CollisionType.DONT_GENERATE);
+        this.structure = new TreeStructure(palmLog, CollisionType.DONT_GENERATE);
 
         // Wooden Core above trunk
         structure.addBlock(0, 0, 0, palmLog);

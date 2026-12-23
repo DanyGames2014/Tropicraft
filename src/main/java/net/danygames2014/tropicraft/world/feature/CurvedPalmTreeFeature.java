@@ -14,12 +14,12 @@ import java.util.Random;
 public class CurvedPalmTreeFeature extends Feature {
     public Structure structure;
 
-    public CurvedPalmTreeFeature(World world) {
+    public CurvedPalmTreeFeature() {
         BlockState palmLog = Tropicraft.palmLog.getDefaultState();
         BlockState palmLeaves = Tropicraft.palmLeaves.getDefaultState();
         BlockState coconut = Tropicraft.coconut.getDefaultState();
 
-        this.structure = new Structure(world);
+        this.structure = new Structure();
 
         // Trunk
         structure.addBlock(0, 0, 0, palmLog);

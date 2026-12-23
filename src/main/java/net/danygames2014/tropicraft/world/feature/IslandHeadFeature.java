@@ -2,6 +2,7 @@ package net.danygames2014.tropicraft.world.feature;
 
 import net.danygames2014.tropicraft.Tropicraft;
 import net.danygames2014.tropicraft.world.structure.CollisionType;
+import net.danygames2014.tropicraft.world.structure.Rotation;
 import net.danygames2014.tropicraft.world.structure.Structure;
 import net.danygames2014.tropicraft.world.structure.StructureBlockEntry;
 import net.minecraft.block.Block;
@@ -18,8 +19,8 @@ public class IslandHeadFeature extends Feature {
     StructureBlockEntry treasureBlockEntry1;
     StructureBlockEntry treasureBlockEntry2;
 
-    public IslandHeadFeature(World world) {
-        this.islandHeadStructure = new Structure(world);
+    public IslandHeadFeature() {
+        this.islandHeadStructure = new Structure();
 
         // Layer 1
         islandHeadStructure.addBlock(1, -2, 1, Tropicraft.chunkOHead);
@@ -229,7 +230,7 @@ public class IslandHeadFeature extends Feature {
 
         y = world.getTopY(x, z);
         if (world.getBlockState(x, y - 1, z).isIn(TagKey.of(BlockRegistry.INSTANCE.getKey(), Tropicraft.NAMESPACE.id("island_head_generates_on")))) {
-            return islandHeadStructure.generate(world, x, y, z);
+            return islandHeadStructure.generate(world, x, y, z, Rotation.getRotation(random.nextInt(4)));
         }
 
         return false;

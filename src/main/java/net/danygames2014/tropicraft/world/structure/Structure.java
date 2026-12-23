@@ -6,16 +6,13 @@ import net.minecraft.world.World;
 import net.modificationstation.stationapi.api.block.BlockState;
 
 import java.util.ArrayList;
-import java.util.Random;
 
 @SuppressWarnings({"UnusedReturnValue", "BooleanMethodIsAlwaysInverted", "unused"})
 public class Structure {
     public ArrayList<StructureBlockEntry> blocks;
-    public Random random;
 
-    public Structure(World world) {
+    public Structure() {
         this.blocks = new ArrayList<>();
-        this.random = world.random;
     }
 
     /*

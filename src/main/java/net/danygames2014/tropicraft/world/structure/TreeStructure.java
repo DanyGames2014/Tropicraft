@@ -4,12 +4,15 @@ import net.danygames2014.tropicraft.Tropicraft;
 import net.minecraft.world.World;
 import net.modificationstation.stationapi.api.block.BlockState;
 
+import java.util.Random;
+
 public class TreeStructure extends Structure {
     public BlockState trunkBlockState;
     public CollisionType trunkCollisionType;
+    private final Random random = new Random();
 
-    public TreeStructure(World world, BlockState trunkBlockState, CollisionType trunkCollisionType) {
-        super(world);
+    public TreeStructure(BlockState trunkBlockState, CollisionType trunkCollisionType) {
+        super();
         this.trunkBlockState = trunkBlockState;
         this.trunkCollisionType = trunkCollisionType;
     }
