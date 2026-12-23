@@ -1,34 +1,7 @@
 {
   "variants": {
-    "variant=generic,has_fruit=false": {
+    "": {
       "model": "tropicraft:block/fruit_leaves/generic"
-    },
-    "variant=grapefruit,has_fruit=false": {
-      "model": "tropicraft:block/fruit_leaves/generic"
-    },
-    "variant=lemon,has_fruit=false": {
-      "model": "tropicraft:block/fruit_leaves/generic"
-    },
-    "variant=orange,has_fruit=false": {
-      "model": "tropicraft:block/fruit_leaves/generic"
-    },
-    "variant=lime,has_fruit=false": {
-      "model": "tropicraft:block/fruit_leaves/generic"
-    },
-    "variant=generic,has_fruit=true": {
-      "model": "tropicraft:block/fruit_leaves/generic"
-    },
-    "variant=grapefruit,has_fruit=true": {
-      "model": "tropicraft:block/fruit_leaves/grapefruit"
-    },
-    "variant=lemon,has_fruit=true": {
-      "model": "tropicraft:block/fruit_leaves/lemon"
-    },
-    "variant=orange,has_fruit=true": {
-      "model": "tropicraft:block/fruit_leaves/orange"
-    },
-    "variant=lime,has_fruit=true": {
-      "model": "tropicraft:block/fruit_leaves/lime"
     }
   }
 }

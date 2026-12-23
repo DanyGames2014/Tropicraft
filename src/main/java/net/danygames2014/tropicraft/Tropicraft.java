@@ -41,6 +41,7 @@ import net.modificationstation.stationapi.api.registry.DimensionContainer;
 import net.modificationstation.stationapi.api.template.block.TemplateBlock;
 import net.modificationstation.stationapi.api.template.block.TemplateSandBlock;
 import net.modificationstation.stationapi.api.template.item.BlockStateItem;
+import net.modificationstation.stationapi.api.template.item.TemplateFoodItem;
 import net.modificationstation.stationapi.api.template.item.TemplateItem;
 import net.modificationstation.stationapi.api.template.item.TemplateStackableFoodItem;
 import net.modificationstation.stationapi.api.util.Namespace;
@@ -97,6 +98,18 @@ public class Tropicraft {
 
     // Fruit Tree
     public static Block fruitTreeLeaves;
+    public static Block grapefruitTreeLeaves;
+    public static Block lemonTreeLeaves;
+    public static Block limeTreeLeaves;
+    public static Block orangeTreeLeaves;
+    public static Block grapefruitTreeSapling;
+    public static Block lemonTreeSapling;
+    public static Block limeTreeSapling;
+    public static Block orangeTreeSapling;
+    public static Item grapefruit;
+    public static Item lemon;
+    public static Item lime;
+    public static Item orange;
 
     // Chunk o' Head
     public static Block chunkOHead;
@@ -211,8 +224,16 @@ public class Tropicraft {
         palmFenceGate = new FenceGateBlockTemplate(NAMESPACE.id("palm_fence_gate"), palmPlanks).setTranslationKey(NAMESPACE, "palm_fence_gate").setHardness(1.0F).setResistance(0.1F).setSoundGroup(Block.WOOD_SOUND_GROUP);
         coconut = new CoconutBlock(NAMESPACE.id("coconut"), Material.WOOD).setTranslationKey(NAMESPACE, "coconut").setHardness(0.5F).setResistance(0.1F).setSoundGroup(Block.WOOD_SOUND_GROUP);
 
-        // Fruit Leaves
-        //fruitTreeLeaves = new FruitTreeLeavesBlock(NAMESPACE.id("fruit_tree_leaves")).setTranslationKey(NAMESPACE, "fruit_tree_leaves").setHardness(0.2F).setResistance(0.1F).setSoundGroup(Block.DIRT_SOUND_GROUP);
+        // Fruit Trees
+        fruitTreeLeaves = new FruitTreeLeavesBlock(NAMESPACE.id("fruit_tree_leaves"), FruitTreeVariant.GENERIC).setTranslationKey(NAMESPACE, "fruit_tree_leaves").setHardness(0.2F).setResistance(0.1F).setSoundGroup(Block.DIRT_SOUND_GROUP);
+        grapefruitTreeLeaves = new FruitTreeLeavesBlock(NAMESPACE.id("grapefruit_tree_leaves"), FruitTreeVariant.GRAPEFRUIT).setTranslationKey(NAMESPACE, "grapefruit_tree_leaves").setHardness(0.2F).setResistance(0.1F).setSoundGroup(Block.DIRT_SOUND_GROUP);
+        lemonTreeLeaves = new FruitTreeLeavesBlock(NAMESPACE.id("lemon_tree_leaves"), FruitTreeVariant.LEMON).setTranslationKey(NAMESPACE, "lemon_tree_leaves").setHardness(0.2F).setResistance(0.1F).setSoundGroup(Block.DIRT_SOUND_GROUP);
+        limeTreeLeaves = new FruitTreeLeavesBlock(NAMESPACE.id("lime_tree_leaves"), FruitTreeVariant.LIME).setTranslationKey(NAMESPACE, "lime_tree_leaves").setHardness(0.2F).setResistance(0.1F).setSoundGroup(Block.DIRT_SOUND_GROUP);
+        orangeTreeLeaves = new FruitTreeLeavesBlock(NAMESPACE.id("orange_tree_leaves"), FruitTreeVariant.ORANGE).setTranslationKey(NAMESPACE, "orange_tree_leaves").setHardness(0.2F).setResistance(0.1F).setSoundGroup(Block.DIRT_SOUND_GROUP);
+        grapefruitTreeSapling = new FruitTreeSaplingBlock(NAMESPACE.id("grapefruit_tree_sapling"), Material.PLANT, FruitTreeVariant.GRAPEFRUIT).setTranslationKey(NAMESPACE, "grapefruit_tree_sapling").setHardness(0.0F).setResistance(0.0F).setSoundGroup(Block.DIRT_SOUND_GROUP);
+        lemonTreeSapling = new FruitTreeSaplingBlock(NAMESPACE.id("lemon_tree_sapling"), Material.PLANT, FruitTreeVariant.LEMON).setTranslationKey(NAMESPACE, "lemon_tree_sapling").setHardness(0.0F).setResistance(0.0F).setSoundGroup(Block.DIRT_SOUND_GROUP);
+        limeTreeSapling = new FruitTreeSaplingBlock(NAMESPACE.id("lime_tree_sapling"), Material.PLANT, FruitTreeVariant.LIME).setTranslationKey(NAMESPACE, "lime_tree_sapling").setHardness(0.0F).setResistance(0.0F).setSoundGroup(Block.DIRT_SOUND_GROUP);
+        orangeTreeSapling = new FruitTreeSaplingBlock(NAMESPACE.id("orange_tree_sapling"), Material.PLANT, FruitTreeVariant.ORANGE).setTranslationKey(NAMESPACE, "orange_tree_sapling").setHardness(0.0F).setResistance(0.0F).setSoundGroup(Block.DIRT_SOUND_GROUP);
 
         // Chunk o' Head
         chunkOHead = new TemplateBlock(NAMESPACE.id("chunk_o_head"), Material.STONE).setTranslationKey(NAMESPACE, "chunk_o_head").setHardness(2.0F).setResistance(30.0F).setSoundGroup(Block.STONE_SOUND_GROUP);
@@ -266,6 +287,10 @@ public class Tropicraft {
         // Food
         frogLeg = new TemplateItem(NAMESPACE.id("frog_leg")).setTranslationKey(NAMESPACE, "frog_leg");
         cookedFrogLeg = new TemplateStackableFoodItem(NAMESPACE.id("cooked_frog_leg"), 3, true, 16).setTranslationKey(NAMESPACE, "cooked_frog_leg");
+        grapefruit = new TemplateFoodItem(NAMESPACE.id("grapefruit"), 4, false).setMaxCount(4);
+        lemon = new TemplateFoodItem(NAMESPACE.id("lemon"), 4, false).setMaxCount(4);
+        lime = new TemplateFoodItem(NAMESPACE.id("lime"), 4, false).setMaxCount(4);
+        orange = new TemplateFoodItem(NAMESPACE.id("orange"), 4, false).setMaxCount(4);
 
         // Beach Equipment
         colorCloner = new ColorClonerItem(NAMESPACE.id("color_cloner")).setTranslationKey(NAMESPACE, "color_cloner");

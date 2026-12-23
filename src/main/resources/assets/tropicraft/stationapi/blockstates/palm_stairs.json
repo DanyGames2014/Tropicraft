@@ -3,7 +3,7 @@
     "facing=east": {
       "model": "tropicraft:block/palm_stairs"
     },
-    "facing=soth": {
+    "facing=south": {
       "model": "tropicraft:block/palm_stairs",
       "y": 90
     },

@@ -56,6 +56,17 @@ tile.tropicraft.iris.name=Iris
 ## Pineapple
 tile.tropicraft.pineapple.name=Pineapple
 
+## Fruit Tree
+tile.tropicraft.fruit_tree_leaves.name=Fruit Tree Leaves
+tile.tropicraft.grapefruit_tree_leaves.name=Grapefruit Tree Leaves
+tile.tropicraft.lemon_tree_leaves.name=Lemon Tree Leaves
+tile.tropicraft.lime_tree_leaves.name=Lime Tree Leaves
+tile.tropicraft.orange_tree_leaves.name=Orange Tree Leaves
+tile.tropicraft.grapefruit_tree_sapling.name=Grapefruit Tree Sapling
+tile.tropicraft.lemon_tree_sapling.name=Lemon Tree Sapling
+tile.tropicraft.lime_tree_sapling.name=Lime Tree Sapling
+tile.tropicraft.orange_tree_sapling.name=Orange Tree Sapling
+
 ## Misc
 tile.tropicraft.sifter.name=Sifter
 tile.tropicraft.purified_sand.name=Purified Sand
@@ -95,6 +106,12 @@ item.tropicraft.coconut_chunk.name=Coconut Chunk
 
 ## Pineapple
 item.tropicraft.pineapple_cubes.name=Pineapple Cubes
+
+## Fruits
+item.tropicraft.grapefruit.name=Grapefruit
+item.tropicraft.lemon.name=Lemon
+item.tropicraft.lime.name=Lime
+item.tropicraft.orange.name=Orange
 
 ## Frog
 item.tropicraft.frog_leg.name=Frog Leg

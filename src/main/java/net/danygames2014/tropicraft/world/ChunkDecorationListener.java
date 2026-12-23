@@ -1,5 +1,6 @@
 package net.danygames2014.tropicraft.world;
 
+import net.danygames2014.tropicraft.block.FruitTreeVariant;
 import net.danygames2014.tropicraft.world.feature.*;
 import net.mine_diver.unsafeevents.listener.EventListener;
 import net.minecraft.world.World;
@@ -18,7 +19,10 @@ public class ChunkDecorationListener {
     public static FlowerPatchFeature flowerPatchFeature;
     public static PineapplePatchFeature pineapplePatchFeature;
     public static IslandHeadFeature islandHeadFeature;
-
+    public static FruitTreeFeature grapefruitTreeFeature;
+    public static FruitTreeFeature lemonTreeFeature;
+    public static FruitTreeFeature limeTreeFeature;
+    public static FruitTreeFeature orangeTreeFeature;
 
     private boolean featuresInitialized = false;
     
@@ -91,6 +95,10 @@ public class ChunkDecorationListener {
         islandHeadFeature = new IslandHeadFeature(world);
         curvedPalmTreeFeature = new CurvedPalmTreeFeature(world);
         tallPalmTreeFeature = new TallPalmTreeFeature(world);
+        grapefruitTreeFeature = new FruitTreeFeature(FruitTreeVariant.GRAPEFRUIT);
+        lemonTreeFeature = new FruitTreeFeature(FruitTreeVariant.LEMON);
+        limeTreeFeature = new FruitTreeFeature(FruitTreeVariant.LIME);
+        orangeTreeFeature = new FruitTreeFeature(FruitTreeVariant.ORANGE);
         featuresInitialized = true;
     }
 }

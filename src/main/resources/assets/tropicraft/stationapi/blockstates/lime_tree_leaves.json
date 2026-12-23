@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "has_fruit=false": {
+      "model": "tropicraft:block/fruit_leaves/generic"
+    },
+    "has_fruit=true": {
+      "model": "tropicraft:block/fruit_leaves/lime"
+    }
+  }
+}
