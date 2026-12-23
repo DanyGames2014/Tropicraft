@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients":
+  [
+    {
+      "item": "tropicraft:coconut_chunk"
+    },
+    {
+      "item": "tropicraft:pineapple"
+    },
+    {
+      "item": "tropicraft:bamboo_mug"
+    }
+  ],
+  "result": {
+    "item": "tropicraft:pina_colada"
+  }
+}

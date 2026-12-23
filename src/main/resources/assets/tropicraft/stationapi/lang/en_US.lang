@@ -79,6 +79,7 @@ item.tropicraft.pina_colada.name=Pina Colada
 ## Bamboo
 item.tropicraft.bamboo.name=Bamboo Shoot
 item.tropicraft.bamboo_stick.name=Bamboo Stick
+item.tropicraft.bamboo_mug.name=Empty Bamboo Mug
 
 ## Beach Equipment
 item.tropicraft.color_cloner.name=Color Cloner
@@ -106,6 +107,9 @@ item.tropicraft.coconut_chunk.name=Coconut Chunk
 
 ## Pineapple
 item.tropicraft.pineapple_cubes.name=Pineapple Cubes
+
+## Drinks
+item.tropicraft.pina_colada.name=Pina Colada
 
 ## Fruits
 item.tropicraft.grapefruit.name=Grapefruit

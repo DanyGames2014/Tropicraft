@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern":
+  [
+    "b b",
+    "b b",
+    "bbb"
+  ],
+  "key":
+  {
+    "b":
+    {
+      "item": "tropicraft:bamboo_shoot"
+    }
+  },
+  "result":
+  {
+    "item": "tropicraft:bamboo_mug"
+  }
+}

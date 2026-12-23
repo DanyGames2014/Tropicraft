@@ -10,10 +10,7 @@ import net.danygames2014.tropicraft.block.template.*;
 import net.danygames2014.tropicraft.entity.*;
 import net.danygames2014.tropicraft.entity.renderer.*;
 import net.danygames2014.tropicraft.event.SiftingRecipeRegisterEvent;
-import net.danygames2014.tropicraft.item.BeachChairItem;
-import net.danygames2014.tropicraft.item.ColorClonerItem;
-import net.danygames2014.tropicraft.item.ShellItem;
-import net.danygames2014.tropicraft.item.TropiRecordItem;
+import net.danygames2014.tropicraft.item.*;
 import net.danygames2014.tropicraft.item.armor.ScaleArmorItem;
 import net.danygames2014.tropicraft.item.food.PinaColadaItem;
 import net.danygames2014.tropicraft.world.dimension.TropicsDimension;
@@ -70,7 +67,7 @@ public class Tropicraft {
     // TODO : ???Bamboo Item Frame???
     public static Item bambooShootItem;
     public static Item bambooStickItem;
-    // TODO : Bamboo Mug
+    public static Item bambooMugItem;
     // TODO : Bamboo Spear
     // TODO : Bamboo Fishing Rod
     public static Block tikiTorch;
@@ -282,6 +279,7 @@ public class Tropicraft {
         pineappleCubes = new TemplateStackableFoodItem(NAMESPACE.id("pineapple_cubes"), 1, false, 16).setTranslationKey(NAMESPACE, "pineapple_cubes");
 
         // Drinks
+        bambooMugItem = new TemplateItem(NAMESPACE.id("bamboo_mug")).setTranslationKey(NAMESPACE, "bamboo_mug");
         pinaColada = new PinaColadaItem(NAMESPACE.id("pina_colada")).setTranslationKey(NAMESPACE, "pina_colada");
 
         // Food
