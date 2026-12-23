@@ -10,6 +10,8 @@ import net.minecraft.world.World;
 import net.minecraft.world.biome.Biome;
 import net.minecraft.world.chunk.Chunk;
 import net.minecraft.world.chunk.ChunkSource;
+import net.modificationstation.stationapi.api.StationAPI;
+import net.modificationstation.stationapi.api.event.world.gen.WorldGenEvent;
 import net.modificationstation.stationapi.impl.world.chunk.ChunkSection;
 import net.modificationstation.stationapi.impl.world.chunk.FlattenedChunk;
 
@@ -18,6 +20,8 @@ import java.util.Random;
 public class TropicsChunkGenerator implements ChunkSource {
 
     private final Random random;
+    private Random modRandom;
+
     private final PerlinNoise noiseGen1;
     private final PerlinNoise noiseGen2;
     private final PerlinNoise noiseGen3;
@@ -336,8 +340,24 @@ public class TropicsChunkGenerator implements ChunkSource {
     }
 
     @Override
-    public void decorate(ChunkSource source, int x, int z) {
-
+    public void decorate(ChunkSource source, int chunkX, int chunkZ) {
+        int blockX = chunkX * 16;
+        int blockZ = chunkZ * 16;
+        if (modRandom == null)
+            modRandom = new Random();
+        modRandom.setSeed(world.getSeed());
+        long xRandomMultiplier = (modRandom.nextLong() / 2L) * 2L + 1L;
+        long zRandomMultiplier = (modRandom.nextLong() / 2L) * 2L + 1L;
+        modRandom.setSeed((long) chunkX * xRandomMultiplier + (long) chunkZ * zRandomMultiplier ^ world.getSeed());
+        StationAPI.EVENT_BUS.post(
+                WorldGenEvent.ChunkDecoration.builder()
+                        .world(world)
+                        .worldSource(this)
+                        .biome(world.method_1781().getBiome(blockX + 16, blockZ + 16))
+                        .x(blockX).z(blockZ)
+                        .random(modRandom)
+                        .build()
+        );
     }
 
     @Override
