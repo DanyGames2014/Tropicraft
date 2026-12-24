@@ -3,6 +3,8 @@ package net.danygames2014.tropicraft.world.chunk;
 import net.danygames2014.tropicraft.util.PerlinNoise;
 import net.danygames2014.tropicraft.world.biome.TropicraftBiome;
 import net.danygames2014.tropicraft.world.biome.source.TropicsBiomeSource;
+import net.danygames2014.tropicraft.world.gen.TropicsCaveCarver;
+import net.danygames2014.tropicraft.world.gen.VolcanoGenerator;
 import net.minecraft.block.Block;
 import net.minecraft.client.gui.screen.LoadingDisplay;
 import net.minecraft.util.math.MathHelper;
@@ -28,6 +30,9 @@ public class TropicsChunkGenerator implements ChunkSource {
     private final PerlinNoise noiseGen4;
     public PerlinNoise noiseGen5;
     public PerlinNoise noiseGen6;
+
+    public VolcanoGenerator volcanoGenerator;
+    public TropicsCaveCarver tropicsCaveCarver;
 
     private TropicraftBiome[] biomesForGeneration;
 
@@ -60,6 +65,9 @@ public class TropicsChunkGenerator implements ChunkSource {
         this.minY = world.dimension.getBottomY();
         this.maxY = world.dimension.getTopY();
         this.height = world.dimension.getHeight();
+
+        this.volcanoGenerator = new VolcanoGenerator();
+        this.tropicsCaveCarver = new TropicsCaveCarver();
     }
 
     public void buildTerrain(int chunkX, int chunkZ, int[] blocks) {
@@ -328,6 +336,8 @@ public class TropicsChunkGenerator implements ChunkSource {
         this.buildTerrain(chunkX, chunkZ, bs);
         this.biomesForGeneration = ((TropicsBiomeSource)this.world.dimension.biomeSource).getBiomes(this.biomesForGeneration, chunkX * 16, chunkZ * 16, 16, 16);
         this.buildSurfaces(chunkX, chunkZ, bs, this.biomesForGeneration);
+        this.volcanoGenerator.generate(world, chunkX, chunkZ, bs);
+        this.tropicsCaveCarver.carve(this, this.world, chunkX, chunkZ, bs);
         TropicsFlattenedChunk chunk = new TropicsFlattenedChunk(world, chunkX, chunkZ);
         chunk.fromLegacy(bs, this.minY, this.height);
         chunk.populateHeightMap();

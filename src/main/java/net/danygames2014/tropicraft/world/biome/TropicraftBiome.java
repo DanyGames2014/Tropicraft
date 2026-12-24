@@ -1,5 +1,6 @@
 package net.danygames2014.tropicraft.world.biome;
 
+import net.danygames2014.tropicraft.Tropicraft;
 import net.danygames2014.tropicraft.init.BiomeListener;
 import net.minecraft.block.Block;
 import net.minecraft.entity.Entity;
@@ -14,7 +15,7 @@ public class TropicraftBiome extends Biome {
     
     public Block surfaceBlock = Block.GRASS_BLOCK;
     public Block soilBlock = Block.DIRT;
-    public Block beachTopBlock = Block.SAND;
+    public Block beachTopBlock = Tropicraft.purifiedSand;
     public Block beachFillerBlock = Block.SANDSTONE;
     public boolean beachLayerLowered = false;
     public Block beachAlternateTopBlock = Block.SAND;
