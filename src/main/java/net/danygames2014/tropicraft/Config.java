@@ -21,6 +21,9 @@ public class Config {
         @ConfigCategory(name = "Island Head")
         public IslandHeadWorldgenConfig islandHead = new IslandHeadWorldgenConfig();
 
+        @ConfigCategory(name = "Volcano")
+        public static VolcanoConfig volcano = new VolcanoConfig();
+
         public static class PalmWorldgenConfig {
             @ConfigEntry(name = "Generate Palms")
             public Boolean generatePalms = true;
@@ -83,6 +86,11 @@ public class Config {
 
             @ConfigEntry(name = "Island Head Generation Chance", minValue = 1, maxValue = 500, comment = "Chance is 1/value. Ex: 5 -> 1/100 = 1%")
             public Integer islandHeadGenChance = 200;
+        }
+
+        public static class VolcanoConfig {
+            @ConfigEntry(name = "Allow Volcano Eruption")
+            public Boolean allowVolcanoEruption = true;
         }
     }
 }

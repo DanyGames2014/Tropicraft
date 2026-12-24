@@ -7,6 +7,8 @@ import net.danygames2014.tropicraft.block.sifter.SifterBlock;
 import net.danygames2014.tropicraft.block.sifter.SifterBlockEntity;
 import net.danygames2014.tropicraft.block.sifter.SifterBlockEntityRenderer;
 import net.danygames2014.tropicraft.block.template.*;
+import net.danygames2014.tropicraft.block.volcano.VolcanoBlock;
+import net.danygames2014.tropicraft.block.volcano.VolcanoBlockEntity;
 import net.danygames2014.tropicraft.entity.*;
 import net.danygames2014.tropicraft.entity.renderer.*;
 import net.danygames2014.tropicraft.event.SiftingRecipeRegisterEvent;
@@ -135,6 +137,9 @@ public class Tropicraft {
     public static Block bromeliad;
     public static Block iris;
 
+    // Volcano
+    public static Block volcanoBlock;
+
     // Food & Drinks
     public static Block pineapple;
     public static Item pineappleCubes;
@@ -255,6 +260,9 @@ public class Tropicraft {
         bromeliad = new FlowerBlock(NAMESPACE.id("bromeliad")).setTranslationKey(NAMESPACE, "bromeliad").setSoundGroup(Block.DIRT_SOUND_GROUP);
         iris = new TallFlowerBlock(NAMESPACE.id("iris")).setTranslationKey(NAMESPACE, "iris").setSoundGroup(Block.DIRT_SOUND_GROUP);
 
+        // Volcano
+        volcanoBlock = new VolcanoBlock(NAMESPACE.id("volcano"));
+
         // Pineapple
         pineapple = new PineappleBlock(NAMESPACE.id("pineapple")).setTranslationKey(NAMESPACE, "pineapple").setSoundGroup(Block.DIRT_SOUND_GROUP);
 
@@ -347,6 +355,7 @@ public class Tropicraft {
         event.register(NAMESPACE.id("poison_blot"), PoisonBlotEntity.class);
         event.register(NAMESPACE.id("tropicreeper"), TropiCreeperEntity.class);
         event.register(NAMESPACE.id("tropiskeleton"), TropiSkeletonEntity.class);
+        event.register(NAMESPACE.id("lava_ball"), LavaBallEntity.class);
     }
 
     @EventListener
@@ -380,11 +389,13 @@ public class Tropicraft {
         event.renderers.put(PoisonBlotEntity.class, new PoisonBlotRenderer());
         event.renderers.put(TropiCreeperEntity.class, new TropiCreeperRenderer());
         event.renderers.put(TropiSkeletonEntity.class, new TropiSkeletonRenderer());
+        event.renderers.put(LavaBallEntity.class, new LavaBallRenderer());
     }
 
     @EventListener
     public void registerBlockEntity(BlockEntityRegisterEvent event) {
         event.register(NAMESPACE.id("sifter"), SifterBlockEntity.class);
+        event.register(NAMESPACE.id("volcano"), VolcanoBlockEntity.class);
     }
 
     @Environment(EnvType.CLIENT)
