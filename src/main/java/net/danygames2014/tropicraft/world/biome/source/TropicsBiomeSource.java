@@ -179,28 +179,35 @@ public class TropicsBiomeSource extends BiomeSource {
     // Vanilla overrides
     @Override
     public Biome[] getBiomesInArea(int x, int z, int width, int depth) {
-        // TODO: fix this more properly
-        biomes = new Biome[width * depth];
-
-        this.temperatureMap = new double[width * depth];
-        this.downfallMap = new double[width * depth];
-        this.weirdnessMap = new double[width * depth];
-
-        for(int i = 0; i < biomes.length; i++){
-            biomes[i] = Biome.PLAINS;
-
-            temperatureMap[i] = 1f;
-            downfallMap[i] = 1f;
-            weirdnessMap[i] = 1f;
-        }
-
-        return this.getBiomes(null, x, z, width, depth);
+        return this.getBiomesInArea(null, x, z, width, depth);
     }
 
     // TODO: check if I need to pass the biomes array or not
     @Override
     public Biome[] getBiomesInArea(Biome[] biomes, int x, int z, int width, int depth) {
-        return this.getBiomes(null, x, z, width, depth);
+        int size = width * depth;
+
+        if (biomes == null || biomes.length < size) {
+            biomes = new Biome[size];
+        }
+
+        this.temperatureMap = new double[size];
+        this.downfallMap = new double[size];
+        this.weirdnessMap = new double[size];
+
+        float[] temps = this.getTemperatures(null, x, z, width, depth);
+        float[] downfalls = this.getDownfalls(null, x, z, width, depth);
+        TropicraftBiome[] resolvedBiomes = this.getBiomes(null, x, z, width, depth);
+
+        for (int i = 0; i < size; i++) {
+            biomes[i] = resolvedBiomes[i];
+            this.temperatureMap[i] = temps[i];
+            this.downfallMap[i] = downfalls[i];
+            this.weirdnessMap[i] = 0.0D;
+        }
+
+        this.biomes = biomes;
+        return biomes;
     }
 
     @Override
