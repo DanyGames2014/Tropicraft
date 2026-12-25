@@ -23,42 +23,42 @@ public class BiomeListener {
     public void registerBiomes(BiomeRegisterEvent event) {
         tropicsOcean = new TropicsOceanBiome(60)
                 .setBiomeName("Tropics Ocean")
-                .setColor(0x8DB000)
+                .setColor(0xFF47CD33) // 1.2.5: 9285632 1.12.2: 0xFF47CD33
                 .setHeight(-1.0F, 0.1F)
                 .setTemperatureAndDownfall(0.8F, 0.5F);
         tropics = new TropicsBiome(61)
                 .setBiomeName("Tropics")
-                .setColor(0x9932CC)
+                .setColor(0xFF47CD33) // 1.2.5: 9286496 1.12.2: 0xFF47CD33
                 .setHeight(0.05F, 0.3F)
                 .setTemperatureAndDownfall(0.8F, 0.5F);
         rainforestPlains = new TropicsTrainforestBiome(62)
                 .setBiomeName("Rainforest Plains")
-                .setColor(1148975)
+                .setColor(0xFF2F961E) // 1.2.5: 1148975 1.12.2: 0xFF47CD33
                 .setHeight(0.4F, 0.5F)
                 .setTemperatureAndDownfall(0.6F, 0.8F);
         rainforestHills = new TropicsTrainforestBiome(63)
                 .setBiomeName("Rainforest Hills")
-                .setColor(1148975)
+                .setColor(0xFF2F961E) // 1.2.5: 1148975 1.12.2: 0xFF47CD33
                 .setHeight(0.4F, 0.9F)
                 .setTemperatureAndDownfall(0.6F, 0.8F);
         rainforestMountains = new TropicsTrainforestBiome(64)
                 .setBiomeName("Rainforest Mountains")
-                .setColor(1148975)
+                .setColor(0xFF2F961E) // 1.2.5: 1148975 1.12.2: 0xFF47CD33
                 .setHeight(0.5F, 1.3F)
                 .setTemperatureAndDownfall(0.6F, 0.8F);
         tropicsRiver = new TropicsOceanBiome(65)
                 .setBiomeName("Tropics River")
-                .setColor(9285632)
+                .setColor(0xFF47CD33) // 1.2.5: 9285632 1.12.2: 0xFF47CD33
                 .setHeight(-0.7F, 0.0F)
                 .setTemperatureAndDownfall(0.8F, 0.5F);
         beach = new TropicraftBiome(66)
                 .setBiomeName("Beach")
-                .setColor(9285632)
+                .setColor(0xFF47CD33) // 1.2.5: 9285632 1.12.2: 0xFF47CD33
                 .setHeight(0.1F, -0.1F)
                 .setTemperatureAndDownfall(0.7F, 0.6F);
         lake = new TropicsOceanBiome(67)
                 .setBiomeName("Lake")
-                .setColor(9285632)
+                .setColor(0xFF47CD33) // 1.2.5: 9285632 1.12.2: 0xFF47CD33
                 .setHeight(-0.6F, 0.1F)
                 .setTemperatureAndDownfall(0.8F, 0.5F);
     }

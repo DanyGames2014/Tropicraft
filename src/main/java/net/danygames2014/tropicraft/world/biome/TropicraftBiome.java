@@ -46,6 +46,14 @@ public class TropicraftBiome extends Biome {
     
     public TropicraftBiome setColor(int color) {
         this.grassColor = color;
+        
+        // Vanilla
+        this.setGrassColor(color);
+        this.setFoliageColor(color);
+        
+        // StationAPI
+        this.setLeavesColor(color);
+        this.setFixedGrassColorProvider(color);
         return this;
     }
     
