@@ -1,6 +1,7 @@
 {
   "values": [
     "tropicraft:bamboo_bundle",
+    "tropicraft:bamboo_planks",
     "tropicraft:bamboo_stairs",
     "tropicraft:bamboo_slab",
     "tropicraft:bamboo_fence",
@@ -17,6 +18,19 @@
     "tropicraft:palm_stairs",
     "tropicraft:palm_slab",
     "tropicraft:palm_fence",
-    "tropicraft:palm_fence_gate"
+    "tropicraft:palm_fence_gate",
+    "tropicraft:mahogany_log",
+    "tropicraft:mahogany_leaves",
+    "tropicraft:mahogany_planks",
+    "tropicraft:mahogany_stairs",
+    "tropicraft:mahogany_slab",
+    "tropicraft:mahogany_fence",
+    "tropicraft:mahogany_fence_gate",
+    "tropicraft:fruit_tree_leaves",
+    "tropicraft:grapefruit_tree_leaves",
+    "tropicraft:lemon_tree_leaves",
+    "tropicraft:lime_tree_leaves",
+    "tropicraft:orange_tree_leaves",
+    "tropicraft:sifter"
   ]
 }
