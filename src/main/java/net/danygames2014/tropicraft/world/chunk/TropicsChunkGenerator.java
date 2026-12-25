@@ -288,7 +288,6 @@ public class TropicsChunkGenerator implements ChunkSource {
 
                     double g28 = h18 + f23 * 0.2D;
                     double h29 = g17;
-                    g28 = g28 * (this.height / 128.0D);
                     double i30 = 8.5D + g28 * 4.0D;
                     double k32 = (sampleY - i30) * 12.0D / h29;
                     if (k32 < (double)0.0F) {
