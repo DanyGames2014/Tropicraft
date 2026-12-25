@@ -4,16 +4,17 @@ import net.danygames2014.tropicraft.Tropicraft;
 import net.danygames2014.tropicraft.block.template.LeavesBlockTemplate;
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
-import net.minecraft.client.color.world.FoliageColors;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
-import net.minecraft.world.BlockView;
+import net.minecraft.stat.Stats;
 import net.minecraft.world.World;
 import net.modificationstation.stationapi.api.block.BlockState;
 import net.modificationstation.stationapi.api.item.ItemPlacementContext;
+import net.modificationstation.stationapi.api.registry.ItemRegistry;
 import net.modificationstation.stationapi.api.state.StateManager;
 import net.modificationstation.stationapi.api.state.property.BooleanProperty;
+import net.modificationstation.stationapi.api.tag.TagKey;
 import net.modificationstation.stationapi.api.util.Identifier;
 
 import java.util.List;
@@ -43,17 +44,24 @@ public class FruitTreeLeavesBlock extends LeavesBlockTemplate {
     }
 
     @Override
-    public boolean onUse(World world, int x, int y, int z, PlayerEntity player) {
-        BlockState state = world.getBlockState(x, y, z);
-
-        if (player.isSneaking()) {
-            world.setBlockState(x, y, z, state.cycle(HAS_FRUIT));
-            return true;
+    public void afterBreak(World world, PlayerEntity player, int x, int y, int z, int meta) {
+        if (player.getHand() != null && player.getHand().isIn(TagKey.of(ItemRegistry.INSTANCE.getKey(), Identifier.of("c:tools/shears")))) {
+            Block leavesBlock = switch (variant) {
+                case GRAPEFRUIT -> Tropicraft.grapefruitTreeLeaves;
+                case LEMON -> Tropicraft.lemonTreeLeaves;
+                case ORANGE -> Tropicraft.orangeTreeLeaves;
+                case LIME -> Tropicraft.limeTreeLeaves;
+                default -> Tropicraft.fruitTreeLeaves;
+            };
+            
+            this.dropStack(world, x, y, z, new ItemStack(leavesBlock.asItem(), 1));
+            player.increaseStat(Stats.MINE_BLOCK[this.id], 1);
+            return;
         }
-
-        return super.onUse(world, x, y, z, player);
+        
+        super.afterBreak(world, player, x, y, z, meta);
     }
-
+    
     @Override
     public List<ItemStack> getDropList(World world, int x, int y, int z, BlockState state, int meta) {
         if (!state.isOf(this)) {

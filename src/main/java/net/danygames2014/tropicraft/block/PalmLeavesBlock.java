@@ -4,9 +4,10 @@ import net.danygames2014.tropicraft.Tropicraft;
 import net.minecraft.block.material.Material;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.ItemStack;
-import net.minecraft.item.ShearsItem;
 import net.minecraft.stat.Stats;
 import net.minecraft.world.World;
+import net.modificationstation.stationapi.api.registry.ItemRegistry;
+import net.modificationstation.stationapi.api.tag.TagKey;
 import net.modificationstation.stationapi.api.template.block.TemplateBlock;
 import net.modificationstation.stationapi.api.util.Identifier;
 
@@ -17,7 +18,7 @@ public class PalmLeavesBlock extends TemplateBlock {
 
     @Override
     public void afterBreak(World world, PlayerEntity player, int x, int y, int z, int meta) {
-        if (player.getHand() != null && player.getHand().getItem() instanceof ShearsItem) {
+        if (player.getHand() != null && player.getHand().isIn(TagKey.of(ItemRegistry.INSTANCE.getKey(), Identifier.of("c:tools/shears")))) {
             this.dropStack(world, x, y, z, new ItemStack(Tropicraft.palmLeaves, 1));
             player.increaseStat(Stats.MINE_BLOCK[this.id], 1);
             return;
