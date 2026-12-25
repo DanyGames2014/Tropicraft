@@ -267,11 +267,11 @@ public class Tropicraft {
         pineapple = new PineappleBlock(NAMESPACE.id("pineapple")).setTranslationKey(NAMESPACE, "pineapple").setSoundGroup(Block.DIRT_SOUND_GROUP);
 
         // Frog
-        frogBlock = new FrogBlock(NAMESPACE.id("frog_block")).setTranslationKey(NAMESPACE, "frog_block").setSoundGroup(Block.DIRT_SOUND_GROUP);
+        frogBlock = new FrogBlock(NAMESPACE.id("frog_block")).setTranslationKey(NAMESPACE, "frog_block").setHardness(1.0F).setSoundGroup(Block.DIRT_SOUND_GROUP);
 
         // Sifter
-        sifter = new SifterBlock(NAMESPACE.id("sifter")).setTranslationKey(NAMESPACE, "sifter").setSoundGroup(Block.WOOD_SOUND_GROUP);
-        purifiedSand = new TemplateSandBlock(NAMESPACE.id("purified_sand"), 18).setTranslationKey(NAMESPACE, "purified_sand").setSoundGroup(Block.SAND_SOUND_GROUP); // Falling texture is just regular sand, better than nothing
+        sifter = new SifterBlock(NAMESPACE.id("sifter")).setTranslationKey(NAMESPACE, "sifter").setHardness(1.0F).setSoundGroup(Block.WOOD_SOUND_GROUP);
+        purifiedSand = new TemplateSandBlock(NAMESPACE.id("purified_sand"), 18).setTranslationKey(NAMESPACE, "purified_sand").setHardness(0.5F).setSoundGroup(Block.SAND_SOUND_GROUP); // Falling texture is just regular sand, better than nothing
     }
 
     @EventListener
