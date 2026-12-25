@@ -1,5 +1,6 @@
 package net.danygames2014.tropicraft.world.chunk;
 
+import net.danygames2014.tropicraft.Tropicraft;
 import net.danygames2014.tropicraft.util.PerlinNoise;
 import net.danygames2014.tropicraft.world.biome.TropicraftBiome;
 import net.danygames2014.tropicraft.world.biome.source.TropicsBiomeSource;
@@ -116,7 +117,7 @@ public class TropicsChunkGenerator implements ChunkSource {
                                 if ((s32 += t33) > (double)0.0F) {
                                     blocks[index] = Block.STONE.id;
                                 } else if (worldY < seaLevel) {
-                                    blocks[index] = Block.WATER.id;
+                                    blocks[index] = Tropicraft.tropicsWaterStillLiquidBlock.id;
                                 } else {
                                     blocks[index] = 0;
                                 }
@@ -160,7 +161,7 @@ public class TropicsChunkGenerator implements ChunkSource {
                     int block = blocks[index];
                     if (yOffset == 0) {
                         blocks[index] = Block.BEDROCK.id;
-                    } else if (block == 0 || block == Block.WATER.id) {
+                    } else if (block == 0 || block == Tropicraft.tropicsWaterStillLiquidBlock.id) {
                         depth = 0;
                     } else if (depth >= 0 && depth < 5) {
                         int blockUsed;
