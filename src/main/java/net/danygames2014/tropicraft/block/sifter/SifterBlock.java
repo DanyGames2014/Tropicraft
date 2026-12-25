@@ -10,7 +10,7 @@ import net.modificationstation.stationapi.api.util.Identifier;
 
 public class SifterBlock extends TemplateBlockWithEntity {
     public SifterBlock(Identifier identifier) {
-        super(identifier, Material.STONE);
+        super(identifier, Material.WOOD);
     }
 
     @Override
