@@ -94,6 +94,16 @@ public class Tropicraft {
     public static Block palmFenceGate;
     public static Block coconut;
     public static Item coconutChunk;
+    
+    // Mahogany
+    public static Block mahoganyLog;
+    public static Block mahoganyLeaves;
+    public static Block mahoganySapling;
+    public static Block mahoganyPlanks;
+    public static Block mahoganyStairs;
+    public static Block mahoganySlab;
+    public static Block mahoganyFence;
+    public static Block mahoganyFenceGate;
 
     // Fruit Tree
     public static Block fruitTreeLeaves;
@@ -226,6 +236,16 @@ public class Tropicraft {
         palmFenceGate = new FenceGateBlockTemplate(NAMESPACE.id("palm_fence_gate"), palmPlanks).setTranslationKey(NAMESPACE, "palm_fence_gate").setHardness(1.0F).setResistance(0.1F).setSoundGroup(Block.WOOD_SOUND_GROUP);
         coconut = new CoconutBlock(NAMESPACE.id("coconut"), Material.WOOD).setTranslationKey(NAMESPACE, "coconut").setHardness(0.5F).setResistance(0.1F).setSoundGroup(Block.WOOD_SOUND_GROUP);
 
+        // Mahogany
+        mahoganyLog = new RotateableBlockTemplate(NAMESPACE.id("mahogany_log"), Material.WOOD).setHardness(1.0F).setResistance(0.1F).setSoundGroup(Block.WOOD_SOUND_GROUP);
+        mahoganyLeaves = new PalmLeavesBlock(NAMESPACE.id("mahogany_leaves"), Material.LEAVES).setHardness(0.2F).setResistance(0.1F).setSoundGroup(Block.DIRT_SOUND_GROUP);
+        mahoganySapling = new PalmSaplingBlock(NAMESPACE.id("mahogany_sapling"), Material.PLANT).setHardness(0.0F).setResistance(0.0F).setSoundGroup(Block.DIRT_SOUND_GROUP);
+        mahoganyPlanks = new TemplateBlock(NAMESPACE.id("mahogany_planks"), Material.WOOD).setHardness(1.0F).setResistance(0.1F).setSoundGroup(Block.WOOD_SOUND_GROUP);
+        mahoganyStairs = new StairsBlockTemplate(NAMESPACE.id("mahogany_stairs"), palmPlanks).setHardness(1.0F).setResistance(0.1F).setSoundGroup(Block.WOOD_SOUND_GROUP);
+        mahoganySlab = new SlabBlockTemplate(NAMESPACE.id("mahogany_slab"), palmPlanks).setHardness(1.0F).setResistance(0.1F).setSoundGroup(Block.WOOD_SOUND_GROUP);
+        mahoganyFence = new FenceBlockTemplate(NAMESPACE.id("mahogany_fence"), palmPlanks).setHardness(1.0F).setResistance(0.1F).setSoundGroup(Block.WOOD_SOUND_GROUP);
+        mahoganyFenceGate = new FenceGateBlockTemplate(NAMESPACE.id("mahogany_fence_gate"), palmPlanks).setHardness(1.0F).setResistance(0.1F).setSoundGroup(Block.WOOD_SOUND_GROUP);
+        
         // Fruit Trees
         fruitTreeLeaves = new FruitTreeLeavesBlock(NAMESPACE.id("fruit_tree_leaves"), FruitTreeVariant.GENERIC).setTranslationKey(NAMESPACE, "fruit_tree_leaves").setHardness(0.2F).setResistance(0.1F).setSoundGroup(Block.DIRT_SOUND_GROUP);
         grapefruitTreeLeaves = new FruitTreeLeavesBlock(NAMESPACE.id("grapefruit_tree_leaves"), FruitTreeVariant.GRAPEFRUIT).setTranslationKey(NAMESPACE, "grapefruit_tree_leaves").setHardness(0.2F).setResistance(0.1F).setSoundGroup(Block.DIRT_SOUND_GROUP);

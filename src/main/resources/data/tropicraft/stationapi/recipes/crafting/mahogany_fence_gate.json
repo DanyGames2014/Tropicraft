@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern":
+  [
+    "sps",
+    "sps"
+  ],
+  "key":
+  {
+    "p":
+    {
+      "item": "tropicraft:mahogany_planks"
+    },
+    "s":
+    {
+      "item": "minecraft:stick"
+    }
+  },
+  "result":
+  {
+    "item": "tropicraft:mahogany_fence_gate",
+    "count": 1
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "tropicraft:block/mahogany_stairs"
+    },
+    "facing=south": {
+      "model": "tropicraft:block/mahogany_stairs",
+      "y": 90
+    },
+    "facing=west": {
+      "model": "tropicraft:block/mahogany_stairs",
+      "y": 180
+    },
+    "facing=north": {
+      "model": "tropicraft:block/mahogany_stairs",
+      "y": 270
+    }
+  }
+}

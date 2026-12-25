@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern":
+  [
+    "p  ",
+    "pp ",
+    "ppp"
+  ],
+  "key":
+  {
+    "p":
+    {
+      "item": "tropicraft:mahogany_planks"
+    }
+  },
+  "result":
+  {
+    "item": "tropicraft:mahogany_stairs",
+    "count": 4
+  }
+}

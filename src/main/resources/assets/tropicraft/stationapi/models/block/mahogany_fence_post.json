@@ -1,0 +1,7 @@
+{
+  "parent": "tropicraft:block/template/fence_post",
+  "textures": {
+    "side": "tropicraft:block/mahogany_planks",
+    "end": "tropicraft:block/mahogany_planks"
+  }
+}

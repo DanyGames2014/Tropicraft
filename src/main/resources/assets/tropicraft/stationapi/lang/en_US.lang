@@ -21,6 +21,16 @@ tile.tropicraft.palm_fence.name=Palm Fence
 tile.tropicraft.palm_fence_gate.name=Palm Fence Gate
 tile.tropicraft.coconut.name=Coconut
 
+## Mahogany
+tile.tropicraft.mahogany_log.name=Mahogany Log
+tile.tropicraft.mahogany_sapling.name=Mahogany Sapling
+tile.tropicraft.mahogany_leaves.name=Mahogany Leaves
+tile.tropicraft.mahogany_planks.name=Mahogany Planks
+tile.tropicraft.mahogany_stairs.name=Mahogany Stairs
+tile.tropicraft.mahogany_slab.name=Mahogany Slab
+tile.tropicraft.mahogany_fence.name=Mahogany Fence
+tile.tropicraft.mahogany_fence_gate.name=Mahogany Fence Gate
+
 ## Thatch
 tile.tropicraft.thatch_bundle.name=Thatch Bundle
 tile.tropicraft.thatch_block.name=Thatch Block
