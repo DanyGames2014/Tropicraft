@@ -238,8 +238,8 @@ public class Tropicraft {
 
         // Mahogany
         mahoganyLog = new RotateableBlockTemplate(NAMESPACE.id("mahogany_log"), Material.WOOD).setHardness(1.0F).setResistance(0.1F).setSoundGroup(Block.WOOD_SOUND_GROUP);
-        mahoganyLeaves = new PalmLeavesBlock(NAMESPACE.id("mahogany_leaves"), Material.LEAVES).setHardness(0.2F).setResistance(0.1F).setSoundGroup(Block.DIRT_SOUND_GROUP);
-        mahoganySapling = new PalmSaplingBlock(NAMESPACE.id("mahogany_sapling"), Material.PLANT).setHardness(0.0F).setResistance(0.0F).setSoundGroup(Block.DIRT_SOUND_GROUP);
+        mahoganyLeaves = new MahoganyLeavesBlock(NAMESPACE.id("mahogany_leaves")).setHardness(0.2F).setResistance(0.1F).setSoundGroup(Block.DIRT_SOUND_GROUP);
+        mahoganySapling = new MahoganySaplingBlock(NAMESPACE.id("mahogany_sapling"), Material.PLANT).setHardness(0.0F).setResistance(0.0F).setSoundGroup(Block.DIRT_SOUND_GROUP);
         mahoganyPlanks = new TemplateBlock(NAMESPACE.id("mahogany_planks"), Material.WOOD).setHardness(1.0F).setResistance(0.1F).setSoundGroup(Block.WOOD_SOUND_GROUP);
         mahoganyStairs = new StairsBlockTemplate(NAMESPACE.id("mahogany_stairs"), palmPlanks).setHardness(1.0F).setResistance(0.1F).setSoundGroup(Block.WOOD_SOUND_GROUP);
         mahoganySlab = new SlabBlockTemplate(NAMESPACE.id("mahogany_slab"), palmPlanks).setHardness(1.0F).setResistance(0.1F).setSoundGroup(Block.WOOD_SOUND_GROUP);
