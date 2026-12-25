@@ -38,17 +38,6 @@ public class FruitTreeLeavesBlock extends LeavesBlockTemplate {
     }
 
     @Override
-    public int getColor(int meta) {
-        return FoliageColors.getDefaultColor();
-    }
-
-    @Override
-    public int getColorMultiplier(BlockView blockView, int x, int y, int z) {
-        blockView.method_1781().getBiomesInArea(x, z, 1, 1);
-        return FoliageColors.getColor(blockView.method_1781().temperatureMap[0], blockView.method_1781().downfallMap[0]);
-    }
-
-    @Override
     public BlockState getPlacementState(ItemPlacementContext context) {
         return getDefaultState().with(HAS_FRUIT, false);
     }

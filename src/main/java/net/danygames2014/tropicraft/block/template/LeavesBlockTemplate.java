@@ -42,6 +42,7 @@ public class LeavesBlockTemplate extends TemplateBlock {
         builder.add(PERSISTENT);
     }
 
+    // Decay Logic
     @Override
     public void neighborUpdate(World world, int x, int y, int z, int id) {
         super.neighborUpdate(world, x, y, z, id);
