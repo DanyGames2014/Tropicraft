@@ -28,6 +28,8 @@ public class CreativeListener {
         add(bambooFenceGate);
         add(bambooChest);
         add(bambooStickItem);
+        add(bambooMugItem);
+        add(tikiTorch);
 
         add(thatchBundle);
         add(thatchBlock);
@@ -45,19 +47,47 @@ public class CreativeListener {
         add(palmSlab);
         add(palmFence);
         add(palmFenceGate);
+        
+        add(mahoganyLog);
+        add(mahoganyLeaves);
+        add(mahoganySapling);
+        add(mahoganyPlanks);
+        add(mahoganyStairs);
+        add(mahoganySlab);
+        add(mahoganyFence);
+        add(mahoganyFenceGate);
+        
+        add(fruitTreeLeaves);
+        add(grapefruitTreeLeaves);
+        add(grapefruitTreeSapling);
+        add(lemonTreeLeaves);
+        add(lemonTreeSapling);
+        add(limeTreeLeaves);
+        add(limeTreeSapling);
+        add(orangeTreeLeaves);
+        add(orangeTreeSapling);
 
         add(chunkOHead);
         add(chunkOSlab);
         add(chunkOStairs);
-
+        
         add(sifter);
         add(purifiedSand);
 
+        add(grapefruit);
+        add(lemon);
+        add(lime);
+        add(orange);
         add(pineapple);
         add(pineappleCubes);
         add(coconut);
         add(coconutChunk);
-        //add(pinaColada);
+        add(pinaColada);
+        add(poisonousFrogSkin);
+        add(frogLeg);
+        add(cookedFrogLeg);
+        add(frogBlock);
+        add(fertilizer);
 
         add(commelinaDiffusa);
         add(crocosmia);
