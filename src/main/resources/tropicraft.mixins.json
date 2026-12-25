@@ -1,16 +1,24 @@
 {
-  "required"          : true,
-  "minVersion"        : "0.8",
-  "package"           : "net.danygames2014.tropicraft.mixin",
+  "required": true,
+  "minVersion": "0.8",
+  "package": "net.danygames2014.tropicraft.mixin",
   "compatibilityLevel": "JAVA_17",
-  "mixins"            : ["BucketItemMixin", "LivingEntityAccessor", "PlayerEntityMixin", "achievements.ItemEntityMixin", "scalearmor.EntityMixin", "scalearmor.LivingEntityMixin", "scalearmor.PlayerEntityMixin"],
-  "server"            : [
+  "mixins": [
+    "BucketItemMixin",
+    "LivingEntityAccessor",
+    "PlayerEntityMixin",
+    "achievements.ItemEntityMixin",
+    "scalearmor.EntityMixin",
+    "scalearmor.LivingEntityMixin",
+    "scalearmor.PlayerEntityMixin"
+  ],
+  "server": [
     "records.MusicDiscItemMixin"
   ],
-  "client"            : [
+  "client": [
     "MinecraftMixin"
   ],
-  "injectors"         : {
+  "injectors": {
     "defaultRequire": 1
   }
 }
