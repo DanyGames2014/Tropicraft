@@ -29,7 +29,7 @@ public class ColorizerListener {
     @EventListener
     public void registerBlockColorizer(BlockColorsRegisterEvent event) {
         event.blockColors.registerColorProvider((state, world, pos, tintIndex) -> {
-            if (world == null || pos == null) {
+            if (tintIndex != 0 || world == null || pos == null) {
                 return 0xFFFFFFFF;
             }
 

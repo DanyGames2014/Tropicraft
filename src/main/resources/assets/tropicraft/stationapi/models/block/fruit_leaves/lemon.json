@@ -1,6 +1,7 @@
 {
   "parent": "tropicraft:block/fruit_leaves/template",
   "textures": {
-    "all": "tropicraft:block/fruit_leaves/lemon"
+    "base": "tropicraft:block/fruit_leaves/lemon_base",
+    "overlay": "tropicraft:block/fruit_leaves/lemon_overlay"
   }
 }
