@@ -1,5 +1,6 @@
 package net.danygames2014.tropicraft.world.chunk;
 
+import net.danygames2014.tropicraft.Config;
 import net.danygames2014.tropicraft.Tropicraft;
 import net.danygames2014.tropicraft.util.PerlinNoise;
 import net.danygames2014.tropicraft.world.biome.TropicraftBiome;
@@ -15,8 +16,6 @@ import net.minecraft.world.chunk.Chunk;
 import net.minecraft.world.chunk.ChunkSource;
 import net.modificationstation.stationapi.api.StationAPI;
 import net.modificationstation.stationapi.api.event.world.gen.WorldGenEvent;
-import net.modificationstation.stationapi.impl.world.chunk.ChunkSection;
-import net.modificationstation.stationapi.impl.world.chunk.FlattenedChunk;
 
 import java.util.Random;
 
@@ -337,7 +336,9 @@ public class TropicsChunkGenerator implements ChunkSource {
         this.buildTerrain(chunkX, chunkZ, bs);
         this.biomesForGeneration = ((TropicsBiomeSource)this.world.dimension.biomeSource).getBiomes(this.biomesForGeneration, chunkX * 16, chunkZ * 16, 16, 16);
         this.buildSurfaces(chunkX, chunkZ, bs, this.biomesForGeneration);
-        this.volcanoGenerator.generate(world, chunkX, chunkZ, bs);
+        if(Config.WorldgenConfig.volcano.generateVolcanoes) {
+            this.volcanoGenerator.generate(world, chunkX, chunkZ, bs);
+        }
         this.tropicsCaveCarver.carve(this, this.world, chunkX, chunkZ, bs);
         TropicsFlattenedChunk chunk = new TropicsFlattenedChunk(world, chunkX, chunkZ);
         chunk.fromLegacy(bs, this.minY, this.height);

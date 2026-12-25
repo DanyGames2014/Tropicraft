@@ -89,8 +89,23 @@ public class Config {
         }
 
         public static class VolcanoConfig {
+            @ConfigEntry(name = "Generate Volcanoes")
+            public Boolean generateVolcanoes = true;
+
             @ConfigEntry(name = "Allow Volcano Eruption")
             public Boolean allowVolcanoEruption = true;
+
+            @ConfigEntry(name = "Duration Variance", description = "0.5 -> 50% variance, 0.0 -> 0% variance", minValue = 0F, maxValue = 0.8F)
+            public Float durationVariance = 0F;
+
+            @ConfigEntry(name = "Dormant Duration", minValue = 0, maxValue = Integer.MAX_VALUE)
+            public Integer dormantDuration = 72000;
+
+            @ConfigEntry(name = "Smoking Duration", minValue = 0, maxValue = Integer.MAX_VALUE)
+            public Integer smokingDuration = 600;
+
+            @ConfigEntry(name = "Erupting Duration", minValue = 0, maxValue = Integer.MAX_VALUE)
+            public Integer eruptingDuration = 3000;
         }
     }
 }
