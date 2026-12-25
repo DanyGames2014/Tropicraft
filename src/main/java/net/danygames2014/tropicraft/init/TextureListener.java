@@ -1,0 +1,24 @@
+package net.danygames2014.tropicraft.init;
+
+import net.mine_diver.unsafeevents.listener.EventListener;
+import net.modificationstation.stationapi.api.client.event.texture.TextureRegisterEvent;
+import net.modificationstation.stationapi.api.client.texture.atlas.Atlases;
+import net.modificationstation.stationapi.api.client.texture.atlas.ExpandableAtlas;
+import net.modificationstation.stationapi.api.mod.entrypoint.Entrypoint;
+import net.modificationstation.stationapi.api.util.Namespace;
+
+public class TextureListener {
+    @Entrypoint.Namespace
+    public static Namespace NAMESPACE;
+    
+    public static int tropicsWaterStill = 0;
+    public static int tropicsWaterFlowing = 0;
+    
+    @EventListener
+    public void registerTextures(TextureRegisterEvent event) {
+        ExpandableAtlas atlas = Atlases.getTerrain();
+        
+        tropicsWaterStill = atlas.addTexture(NAMESPACE.id("block/fluid/tropics_water_still")).index;
+        tropicsWaterFlowing = atlas.addTexture(NAMESPACE.id("block/fluid/tropics_water_flowing")).index;
+    }
+}

@@ -39,10 +39,7 @@ import net.modificationstation.stationapi.api.mod.entrypoint.Entrypoint;
 import net.modificationstation.stationapi.api.registry.DimensionContainer;
 import net.modificationstation.stationapi.api.template.block.TemplateBlock;
 import net.modificationstation.stationapi.api.template.block.TemplateSandBlock;
-import net.modificationstation.stationapi.api.template.item.BlockStateItem;
-import net.modificationstation.stationapi.api.template.item.TemplateFoodItem;
-import net.modificationstation.stationapi.api.template.item.TemplateItem;
-import net.modificationstation.stationapi.api.template.item.TemplateStackableFoodItem;
+import net.modificationstation.stationapi.api.template.item.*;
 import net.modificationstation.stationapi.api.util.Namespace;
 
 import static net.danygames2014.tropicraft.entity.PoisonousFrogEntity.*;
@@ -147,8 +144,11 @@ public class Tropicraft {
     public static Block bromeliad;
     public static Block iris;
 
-    // Volcano
+    // World
     public static Block volcanoBlock;
+    public static Item tropicsWaterBucket;
+    public static Block tropicsWaterFlowingLiquidBlock;
+    public static Block tropicsWaterStillLiquidBlock;
 
     // Food & Drinks
     public static Block pineapple;
@@ -280,9 +280,6 @@ public class Tropicraft {
         bromeliad = new FlowerBlock(NAMESPACE.id("bromeliad")).setTranslationKey(NAMESPACE, "bromeliad").setSoundGroup(Block.DIRT_SOUND_GROUP);
         iris = new TallFlowerBlock(NAMESPACE.id("iris")).setTranslationKey(NAMESPACE, "iris").setSoundGroup(Block.DIRT_SOUND_GROUP);
 
-        // Volcano
-        volcanoBlock = new VolcanoBlock(NAMESPACE.id("volcano"));
-
         // Pineapple
         pineapple = new PineappleBlock(NAMESPACE.id("pineapple")).setTranslationKey(NAMESPACE, "pineapple").setSoundGroup(Block.DIRT_SOUND_GROUP);
 
@@ -292,6 +289,11 @@ public class Tropicraft {
         // Sifter
         sifter = new SifterBlock(NAMESPACE.id("sifter")).setTranslationKey(NAMESPACE, "sifter").setHardness(1.0F).setSoundGroup(Block.WOOD_SOUND_GROUP);
         purifiedSand = new TemplateSandBlock(NAMESPACE.id("purified_sand"), 18).setTranslationKey(NAMESPACE, "purified_sand").setHardness(0.5F).setSoundGroup(Block.SAND_SOUND_GROUP); // Falling texture is just regular sand, better than nothing
+
+        // World
+        volcanoBlock = new VolcanoBlock(NAMESPACE.id("volcano"));
+        tropicsWaterFlowingLiquidBlock = new TropicsWaterFlowingLiquidBlock(NAMESPACE.id("tropics_water_flowing"));
+        tropicsWaterStillLiquidBlock = new TropicsWaterStillLiquidBlock(NAMESPACE.id("tropics_water_still"));
     }
 
     @EventListener
@@ -322,6 +324,7 @@ public class Tropicraft {
         fertilizer = new FertilizerItem(NAMESPACE.id("fertilizer"));
 
         // Beach Equipment
+        tropicsWaterBucket = new TemplateBucketItem(NAMESPACE.id("tropics_water_bucket"), tropicsWaterFlowingLiquidBlock.id);
         colorCloner = new ColorClonerItem(NAMESPACE.id("color_cloner")).setTranslationKey(NAMESPACE, "color_cloner");
         beachChair = new BeachChairItem(NAMESPACE.id("beach_chair")).setTranslationKey(NAMESPACE, "beach_chair");
 

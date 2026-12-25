@@ -82,6 +82,11 @@ tile.tropicraft.sifter.name=Sifter
 tile.tropicraft.purified_sand.name=Purified Sand
 tile.tropicraft.frog_block.name=Block of Frog
 
+## World
+tile.tropicraft.volcano.name=Volcano Controller
+tile.tropicraft.tropics_water_still.name=Tropics Water Still
+tile.tropicraft.tropics_water_flowing.name=Tropics Water Flowing
+
 # Items
 ## Debug
 item.tropicraft.pina_colada.name=Pina Colada
@@ -126,6 +131,9 @@ item.tropicraft.grapefruit.name=Grapefruit
 item.tropicraft.lemon.name=Lemon
 item.tropicraft.lime.name=Lime
 item.tropicraft.orange.name=Orange
+
+## Fluids
+item.tropicraft.tropics_water_bucket.name=Tropics Water Bucket
 
 ## Farming
 item.tropicraft.fertilizer.name=Fertilizer

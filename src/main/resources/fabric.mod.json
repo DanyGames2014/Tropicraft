@@ -26,7 +26,8 @@
       "net.danygames2014.tropicraft.achievement.TropicraftAchievements"
     ],
     "stationapi:event_bus_client": [
-      "net.danygames2014.tropicraft.init.ColorizerListener"
+      "net.danygames2014.tropicraft.init.ColorizerListener",
+      "net.danygames2014.tropicraft.init.TextureListener"
     ],
     "stationapi:event_bus_server": [
     ],
