@@ -1,7 +1,7 @@
 plugins {
-    id 'maven-publish'
-    id 'fabric-loom' version '1.17.20'
-    id 'babric-loom-extension' version '1.17.4'
+    id "maven-publish"
+    id "fabric-loom" version "1.19.4"
+    id "babric-loom-extension" version "1.19.1"
     id "com.modrinth.minotaur" version "2.+"
 }
 
@@ -13,9 +13,16 @@ base {
 }
 
 java {
+    // Makes sure that Gradle is using Java 25 as that is required by Fabric Loom
     toolchain {
-        languageVersion = JavaLanguageVersion.of(17)
+        languageVersion = JavaLanguageVersion.of(25)
     }
+
+    // Sets the language level in IntelliJ to Java 17
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+
+    // Produces a sources jar alongside the build jar
     withSourcesJar()
 }
 
@@ -23,46 +30,49 @@ loom {
     if (project.hasProperty("accesswidener_name") && project.accesswidener_name.length() > 0) {
         accessWidenerPath = file("src/main/resources/${project.accesswidener_name}.accesswidener")
     }
-    mixin {
-        useLegacyMixinAp = false
+
+    runs.configureEach {
+        jvmArguments.add("-Xmx1G")
+        preferGradleTask = false
     }
 }
 
 repositories {
-    // Used for Babric Loom Extensions
-    maven {
-        name = "Babric"
-        url = "https://maven.glass-launcher.net/babric"
-    }
-
-    // Used for many dependencies
-    maven {
-        name = "Glass Releases"
-        url = "https://maven.glass-launcher.net/releases"
-    }
-
-    // Used for Snapshots
-    maven {
-        name = "Glass Snapshots"
-        url = "https://maven.glass-launcher.net/snapshots"
-    }
-
     // NyaRepo
     maven {
         name = "NyaRepo"
         url = "https://maven.fildand.cz/releases"
     }
 
-    // Used for a StationAPI dependency.
+    // MeowRepo
+    // Mirrors NyaRepo, does not have any geographic restrictions
+    maven {
+        name = "MeowRepo"
+        url = "https://maven.danygames2014.net/releases"
+    }
+
+    // Used for Babric Loom and Intermediary
+    maven {
+        name = "Babric"
+        url = "https://maven.glass-launcher.net/babric"
+    }
+
+    // Glass Maven Releases
+    maven {
+        name = "Glass Releases"
+        url = "https://maven.glass-launcher.net/releases"
+    }
+
+    // Glass Maven Snapshots
+    maven {
+        name = "Glass Snapshots"
+        url = "https://maven.glass-launcher.net/snapshots"
+    }
+
+    // Used for a net.jodah.typetools (StationAPI dependency)
     maven {
         name = "Froge Maven"
         url = "https://maven.minecraftforge.net/"
-    }
-
-    // Used for projects that do not have a maven repository, but do have a GitHub repository with working build scripts.
-    maven {
-        name = "Jitpack"
-        url = "https://jitpack.io"
     }
 
     // Modrinth Maven
@@ -79,7 +89,17 @@ repositories {
         }
     }
 
+    // Maven Central
     mavenCentral()
+
+    // Used for projects that do not have a maven repository, but do have a GitHub repository with working build scripts.
+    maven {
+        name = "Jitpack"
+        url = "https://jitpack.io"
+    }
+
+    // Maven Local
+    mavenLocal()
 }
 
 dependencies {
@@ -87,8 +107,8 @@ dependencies {
     mappings "net.glasslauncher:biny:${project.yarn_mappings}:v2"
     modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
 
-    implementation "org.slf4j:slf4j-api:1.8.0-beta4"
-    implementation "org.apache.logging.log4j:log4j-slf4j18-impl:2.17.2"
+    implementation "org.slf4j:slf4j-api:2.0.20"
+    implementation "org.apache.logging.log4j:log4j-slf4j2-impl:2.26.1"
     implementation "me.carleslc:Simple-Yaml:1.8.4"
 
     modImplementation("net.modificationstation:StationAPI:${project.stapi_version}") {
@@ -159,8 +179,9 @@ dependencies {
         }
     }
 
+    // Runtime-Only Mods
     if (project.hasProperty("debugutilities_version")) {
-        modImplementation("net.danygames2014:DebugUtilities:${project.debugutilities_version}")
+        modRuntimeOnly("net.danygames2014:DebugUtilities:${project.debugutilities_version}")
     }
 
     if (project.hasProperty("retroauth_version")) {
@@ -258,7 +279,7 @@ modrinth {
     versionType = "release"
     uploadFile = remapJar
     gameVersions = ["b1.7.3"]
-    loaders = ["fabric", "babric"]
+    loaders = ["babric"]
     dependencies {
         required.project "stationapi"
         required.project "glass-config-api"
@@ -286,14 +307,14 @@ tasks.register("update") {
         updateDependency(lines, "Fabric Loader", "loader_version", "https://maven.fabricmc.net/net/fabricmc/fabric-loader/")
         updateDependency(lines, "StationAPI", "stapi_version", "https://maven.glass-launcher.net/releases/net/modificationstation/StationAPI")
         updateDependency(lines, "Glass Networking", "glass_networking_version", "https://maven.glass-launcher.net/releases/net/glasslauncher/mods/glass-networking")
-        updateDependency(lines, "Glass Config API", "gcapi_version", "https://maven.glass-launcher.net/releases/net/glasslauncher/mods/GlassConfigAPI")
+        //updateDependency(lines, "Glass Config API", "gcapi_version", "https://maven.glass-launcher.net/releases/net/glasslauncher/mods/GlassConfigAPI")
         updateDependency(lines, "Always More Items", "alwaysmoreitems_version", "https://maven.glass-launcher.net/releases/net/glasslauncher/mods/AlwaysMoreItems")
         updateDependency(lines, "ModMenu", "modmenu_version", "https://maven.glass-launcher.net/releases/net/danygames2014/modmenu")
         updateDependency(lines, "BH Creative", "bhcreative_version", "https://api.modrinth.com/maven/maven/modrinth/bh-creative")
         updateDependency(lines, "Spawn Eggs", "spawneggs_version", "https://maven.glass-launcher.net/releases/net/danygames2014/spawneggs")
-        updateDependency(lines, "Retro Commands", "retrocommands_version", "https://api.modrinth.com/maven/maven/modrinth/retrocommands")
-        updateDependency(lines, "Accessory API", "accessoryapi_version", "https://api.modrinth.com/maven/maven/modrinth/accessory-api")
-        updateDependency(lines, "RetroAuth", "retroauth_version", "https://api.modrinth.com/maven/maven/modrinth/retroauth")
+        //updateDependency(lines, "Retro Commands", "retrocommands_version", "https://api.modrinth.com/maven/maven/modrinth/retrocommands")
+        //updateDependency(lines, "Accessory API", "accessoryapi_version", "https://api.modrinth.com/maven/maven/modrinth/accessory-api")
+        //updateDependency(lines, "RetroAuth", "retroauth_version", "https://api.modrinth.com/maven/maven/modrinth/retroauth")
         updateDependency(lines, "UniTweaks", "unitweaks_version", "https://api.modrinth.com/maven/maven/modrinth/unitweaks")
         updateDependency(lines, "Whats This", "whatsthis_version", "https://maven.glass-launcher.net/releases/net/danygames2014/WhatsThis")
         updateDependency(lines, "NyaLib", "nyalib_version", "https://maven.glass-launcher.net/releases/net/danygames2014/NyaLib")
@@ -341,7 +362,7 @@ static def fetchLatestVersion(String artifactUrl) {
     String latestVersion
 
     try {
-        String artifactMeta = new URL(artifactUrl + "/maven-metadata.xml").text
+        String artifactMeta = URI.create(artifactUrl + "/maven-metadata.xml").toURL().text
         latestVersion = artifactMeta.split("<latest>")[1].split("</latest>")[0]
     } catch (Exception e) {
         println("Error while updating dependency " + artifactUrl)
