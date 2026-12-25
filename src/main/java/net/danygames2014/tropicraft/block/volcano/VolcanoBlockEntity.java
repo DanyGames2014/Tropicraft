@@ -135,7 +135,7 @@ public class VolcanoBlockEntity extends BlockEntity {
         for (int x = xPos - (radius * 2); x < xPos + (radius * 2); x++) {
             for (int z = zPos - (radius * 2); z < zPos + (radius * 2); z++) {
                 for (int y = LAVA_BASE_LEVEL + this.heightOffset; y < 140; y++) {;
-                    if (world.getBlockState(x, y, z).getBlock() == Block.LAVA) {
+                    if (world.getBlockState(x, y, z).getBlock() == Block.LAVA || world.getBlockState(x, y, z).getBlock() == Block.FLOWING_LAVA) {
                         world.setBlock(x, y, z, 0);
                     }
                 }

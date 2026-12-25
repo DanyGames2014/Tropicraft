@@ -7,6 +7,7 @@ import net.danygames2014.tropicraft.block.sifter.SifterBlock;
 import net.danygames2014.tropicraft.block.sifter.SifterBlockEntity;
 import net.danygames2014.tropicraft.block.sifter.SifterBlockEntityRenderer;
 import net.danygames2014.tropicraft.block.template.*;
+import net.danygames2014.tropicraft.block.volcano.TemporaryLavaBlock;
 import net.danygames2014.tropicraft.block.volcano.VolcanoBlock;
 import net.danygames2014.tropicraft.block.volcano.VolcanoBlockEntity;
 import net.danygames2014.tropicraft.entity.*;
@@ -149,6 +150,7 @@ public class Tropicraft {
     public static Item tropicsWaterBucket;
     public static Block tropicsWaterFlowingLiquidBlock;
     public static Block tropicsWaterStillLiquidBlock;
+    public static Block temporaryLavaBlock;
 
     // Food & Drinks
     public static Block pineapple;
@@ -294,6 +296,7 @@ public class Tropicraft {
         volcanoBlock = new VolcanoBlock(NAMESPACE.id("volcano"));
         tropicsWaterFlowingLiquidBlock = new TropicsWaterFlowingLiquidBlock(NAMESPACE.id("tropics_water_flowing"));
         tropicsWaterStillLiquidBlock = new TropicsWaterStillLiquidBlock(NAMESPACE.id("tropics_water_still"));
+        temporaryLavaBlock = new TemporaryLavaBlock(NAMESPACE.id("temporary_lava"));
     }
 
     @EventListener

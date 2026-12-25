@@ -1,5 +1,6 @@
 package net.danygames2014.tropicraft.entity;
 
+import net.danygames2014.tropicraft.Tropicraft;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.block.Block;
@@ -118,28 +119,28 @@ public class LavaBallEntity extends Entity {
 
         if ((!world.getBlockState(posBelow).isAir() || !world.getBlockState(posBelow).getMaterial().isReplaceable()) && stateBelow.getMaterial() != Material.LAVA && !held) {
             if (setFire) {
-                world.setBlock(thisX, thisY, thisZ, Block.LAVA.getDefaultState(), 0);
+                world.setBlock(thisX, thisY, thisZ, Tropicraft.temporaryLavaBlock.getDefaultState(), 0);
                 this.markDead();
             }
 
             if (!setFire) {
                 if (world.getBlockState(posCurrent.west()).isAir() || world.getBlockState(posCurrent.west()).getMaterial().isReplaceable()) {
-                    world.setBlock(posCurrent.west().x, posCurrent.west().y, posCurrent.west().z, Block.LAVA.getDefaultState(), 0);
+                    world.setBlock(posCurrent.west().x, posCurrent.west().y, posCurrent.west().z, Tropicraft.temporaryLavaBlock.getDefaultState(), 0);
                 }
 
                 if (world.getBlockState(posCurrent.east()).isAir() || world.getBlockState(posCurrent.east()).getMaterial().isReplaceable()) {
-                    world.setBlock(posCurrent.east().x, posCurrent.east().y, posCurrent.east().z, Block.LAVA.getDefaultState(), 0);
+                    world.setBlock(posCurrent.east().x, posCurrent.east().y, posCurrent.east().z, Tropicraft.temporaryLavaBlock.getDefaultState(), 0);
                 }
 
                 if (world.getBlockState(posCurrent.south()).isAir() || world.getBlockState(posCurrent.south()).getMaterial().isReplaceable()) {
-                    world.setBlock(posCurrent.south().x, posCurrent.south().y, posCurrent.south().z, Block.LAVA.getDefaultState(), 0);
+                    world.setBlock(posCurrent.south().x, posCurrent.south().y, posCurrent.south().z, Tropicraft.temporaryLavaBlock.getDefaultState(), 0);
                 }
 
                 if (world.getBlockState(posCurrent.north()).isAir() || world.getBlockState(posCurrent.north()).getMaterial().isReplaceable()) {
-                    world.setBlock(posCurrent.north().x, posCurrent.north().y, posCurrent.north().z, Block.LAVA.getDefaultState(), 0);
+                    world.setBlock(posCurrent.north().x, posCurrent.north().y, posCurrent.north().z, Tropicraft.temporaryLavaBlock.getDefaultState(), 0);
                 }
 
-                world.setBlock(thisX, thisY, thisZ, Block.LAVA.getDefaultState(), 0);
+                world.setBlock(thisX, thisY, thisZ, Tropicraft.temporaryLavaBlock.getDefaultState(), 0);
                 setFire = true;
             }
         }
