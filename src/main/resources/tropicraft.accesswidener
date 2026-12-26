@@ -7,3 +7,6 @@ accessible method net/minecraft/entity/mob/CreeperEntity setFuseSpeed (I)V
 accessible method net/minecraft/world/biome/Biome setName (Ljava/lang/String;)Lnet/minecraft/world/biome/Biome;
 accessible method net/minecraft/block/FlowingLiquidBlock convertToSource (Lnet/minecraft/world/World;III)V
 extendable method net/minecraft/block/FlowingLiquidBlock convertToSource (Lnet/minecraft/world/World;III)V
+
+accessible method net/minecraft/block/SandBlock processFall (Lnet/minecraft/world/World;III)V
+extendable method net/minecraft/block/SandBlock processFall (Lnet/minecraft/world/World;III)V

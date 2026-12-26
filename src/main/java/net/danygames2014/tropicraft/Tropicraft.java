@@ -17,8 +17,6 @@ import net.danygames2014.tropicraft.item.*;
 import net.danygames2014.tropicraft.item.armor.ScaleArmorItem;
 import net.danygames2014.tropicraft.item.food.PinaColadaItem;
 import net.danygames2014.tropicraft.world.dimension.TropicsDimension;
-import net.danygames2014.tropicraft.world.old.olddimension.OldTropicsDimension;
-import net.danygames2014.tropicraft.world.old.oldolddimension.OldOldTropicsDimension;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.fabricmc.loader.api.FabricLoader;
@@ -39,7 +37,6 @@ import net.modificationstation.stationapi.api.event.registry.*;
 import net.modificationstation.stationapi.api.mod.entrypoint.Entrypoint;
 import net.modificationstation.stationapi.api.registry.DimensionContainer;
 import net.modificationstation.stationapi.api.template.block.TemplateBlock;
-import net.modificationstation.stationapi.api.template.block.TemplateSandBlock;
 import net.modificationstation.stationapi.api.template.item.*;
 import net.modificationstation.stationapi.api.util.Namespace;
 
@@ -167,6 +164,7 @@ public class Tropicraft {
     // Equipment
     public static Item colorCloner;
     public static Item beachChair;
+    public static Item coconutBomb;
     // TODO: Beach Floats
     // TODO: Beach Umbrella
     // TODO: Blow Gun
@@ -290,7 +288,7 @@ public class Tropicraft {
 
         // Sifter
         sifter = new SifterBlock(NAMESPACE.id("sifter")).setTranslationKey(NAMESPACE, "sifter").setHardness(1.0F).setSoundGroup(Block.WOOD_SOUND_GROUP);
-        purifiedSand = new TemplateSandBlock(NAMESPACE.id("purified_sand"), 18).setTranslationKey(NAMESPACE, "purified_sand").setHardness(0.5F).setSoundGroup(Block.SAND_SOUND_GROUP); // Falling texture is just regular sand, better than nothing
+        purifiedSand = new PurifiedSandBlock(NAMESPACE.id("purified_sand"), 18).setTranslationKey(NAMESPACE, "purified_sand").setHardness(0.5F).setSoundGroup(Block.SAND_SOUND_GROUP); // Falling texture is just regular sand, better than nothing
 
         // World
         volcanoBlock = new VolcanoBlock(NAMESPACE.id("volcano"));
@@ -330,6 +328,7 @@ public class Tropicraft {
         tropicsWaterBucket = new TemplateBucketItem(NAMESPACE.id("tropics_water_bucket"), tropicsWaterFlowingLiquidBlock.id);
         colorCloner = new ColorClonerItem(NAMESPACE.id("color_cloner")).setTranslationKey(NAMESPACE, "color_cloner");
         beachChair = new BeachChairItem(NAMESPACE.id("beach_chair")).setTranslationKey(NAMESPACE, "beach_chair");
+        coconutBomb = new CoconutBombItem(NAMESPACE.id("coconut_bomb"));
 
         // Mob Drops
         poisonousFrogSkin = new TemplateItem(NAMESPACE.id("poisonous_frog_skin")).setTranslationKey(NAMESPACE, "poisonous_frog_skin");
@@ -363,8 +362,8 @@ public class Tropicraft {
     @EventListener
     public void registerDimension(DimensionRegistryEvent event) {
         if (FabricLoader.getInstance().isDevelopmentEnvironment()) {
-            event.registry.register(NAMESPACE.id("old_old_tropics"), new DimensionContainer<>(OldOldTropicsDimension::new));
-            event.registry.register(NAMESPACE.id("old_tropics"), new DimensionContainer<>(OldTropicsDimension::new));
+            //event.registry.register(NAMESPACE.id("old_old_tropics"), new DimensionContainer<>(OldOldTropicsDimension::new));
+            //event.registry.register(NAMESPACE.id("old_tropics"), new DimensionContainer<>(OldTropicsDimension::new));
             event.registry.register(NAMESPACE.id("tropics"), new DimensionContainer<>(TropicsDimension::new));
         }
     }
@@ -382,12 +381,16 @@ public class Tropicraft {
         event.register(NAMESPACE.id("tropicreeper"), TropiCreeperEntity.class);
         event.register(NAMESPACE.id("tropiskeleton"), TropiSkeletonEntity.class);
         event.register(NAMESPACE.id("lava_ball"), LavaBallEntity.class);
+        event.register(NAMESPACE.id("coconut_bomb"), CoconutBombEntity.class);
+        event.register(NAMESPACE.id("falling_block"), TropicraftFallingBlockEntity.class);
     }
 
     @EventListener
     public void registerEntityHandlers(EntityHandlerRegistryEvent event) {
         event.register(NAMESPACE.id("beach_chair"), BeachChairEntity::new);
         event.register(NAMESPACE.id("poison_blot"), PoisonBlotEntity::new);
+        event.register(NAMESPACE.id("coconut_bomb"), CoconutBombEntity::new);
+        event.register(NAMESPACE.id("falling_block"), TropicraftFallingBlockEntity::new);
     }
 
     @EventListener
@@ -405,17 +408,19 @@ public class Tropicraft {
     @Environment(EnvType.CLIENT)
     @EventListener
     public void registerEntityRenderer(EntityRendererRegisterEvent event) {
-        event.renderers.put(BeachChairEntity.class, new BeachChairRenderer());
-        event.renderers.put(IguanaEntity.class, new IguanaRenderer());
-        event.renderers.put(EIHEntity.class, new EIHRenderer());
-        event.renderers.put(FrogEntity.class, new FrogRenderer(FrogType.GREEN));
-        event.renderers.put(RedPoisonousFrogEntity.class, new FrogRenderer(FrogType.RED));
-        event.renderers.put(BluePoisonousFrogEntity.class, new FrogRenderer(FrogType.BLUE));
-        event.renderers.put(YellowPoisonousFrogEntity.class, new FrogRenderer(FrogType.YELLOW));
-        event.renderers.put(PoisonBlotEntity.class, new PoisonBlotRenderer());
-        event.renderers.put(TropiCreeperEntity.class, new TropiCreeperRenderer());
-        event.renderers.put(TropiSkeletonEntity.class, new TropiSkeletonRenderer());
-        event.renderers.put(LavaBallEntity.class, new LavaBallRenderer());
+        event.register(BeachChairEntity.class, new BeachChairRenderer());
+        event.register(IguanaEntity.class, new IguanaRenderer());
+        event.register(EIHEntity.class, new EIHRenderer());
+        event.register(FrogEntity.class, new FrogRenderer(FrogType.GREEN));
+        event.register(RedPoisonousFrogEntity.class, new FrogRenderer(FrogType.RED));
+        event.register(BluePoisonousFrogEntity.class, new FrogRenderer(FrogType.BLUE));
+        event.register(YellowPoisonousFrogEntity.class, new FrogRenderer(FrogType.YELLOW));
+        event.register(PoisonBlotEntity.class, new PoisonBlotRenderer());
+        event.register(TropiCreeperEntity.class, new TropiCreeperRenderer());
+        event.register(TropiSkeletonEntity.class, new TropiSkeletonRenderer());
+        event.register(LavaBallEntity.class, new LavaBallRenderer());
+        event.register(CoconutBombEntity.class, new CoconutBombRenderer());
+        event.register(TropicraftFallingBlockEntity.class, new TropicraftFallingBlockRenderer());
     }
 
     @EventListener
