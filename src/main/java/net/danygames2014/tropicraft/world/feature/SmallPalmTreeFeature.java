@@ -75,7 +75,7 @@ public class SmallPalmTreeFeature extends Feature {
             y = world.getTopY(x, z);
         }
 
-        if (world.getBlockState(x, y - 1, z).isIn(TagKey.of(BlockRegistry.INSTANCE.getKey(), Tropicraft.NAMESPACE.id("palm_generates_on"))) || fromSapling) {
+        if (world.getBlockState(x, y - 1, z).isIn(TagKey.of(BlockRegistry.INSTANCE.getKey(), Tropicraft.NAMESPACE.id("palm_generates_on")), world, x, y - 1, z) || fromSapling) {
             return structure.generate(world, x, y, z, random.nextInt(6, 9));
         }
 
