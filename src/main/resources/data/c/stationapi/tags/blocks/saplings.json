@@ -1,0 +1,28 @@
+{
+  "values": [
+    {
+      "id": "#c:saplings/palm",
+      "required": false
+    },
+    {
+      "id": "#c:saplings/mahogany",
+      "required": false
+    },
+    {
+      "id": "#c:saplings/grapefruit",
+      "required": false
+    },
+    {
+      "id": "#c:saplings/lime",
+      "required": false
+    },
+    {
+      "id": "#c:saplings/lemon",
+      "required": false
+    },
+    {
+      "id": "#c:saplings/orange",
+      "required": false
+    }
+  ]
+}

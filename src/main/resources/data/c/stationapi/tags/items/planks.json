@@ -1,7 +1,16 @@
 {
   "values": [
-    "#c:planks/bamboo",
-    "#c:planks/palm",
-    "#c:planks/mahogany"
+    {
+      "id": "#c:planks/bamboo",
+      "required": false
+    },
+    {
+      "id": "#c:planks/palm",
+      "required": false
+    },
+    {
+      "id": "#c:planks/mahogany",
+      "required": false
+    }
   ]
 }

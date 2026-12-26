@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "#c:slabs/bamboo",
+      "required": false
+    },
+    {
+      "id": "#c:slabs/thatch",
+      "required": false
+    }
+  ]
+}

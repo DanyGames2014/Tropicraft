@@ -1,0 +1,16 @@
+{
+  "values": [
+    {
+      "id": "#c:ores/azurite",
+      "required": false
+    },
+    {
+      "id": "#c:ores/eudialyte",
+      "required": false
+    },
+    {
+      "id": "#c:ores/zircon",
+      "required": false
+    }
+  ]
+}

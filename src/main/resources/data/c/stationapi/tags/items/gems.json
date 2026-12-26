@@ -1,0 +1,16 @@
+{
+  "values": [
+    {
+      "id": "#c:gems/azurite",
+      "required": false
+    },
+    {
+      "id": "#c:gems/eudialyte",
+      "required": false
+    },
+    {
+      "id": "#c:gems/zircon",
+      "required": false
+    }
+  ]
+}

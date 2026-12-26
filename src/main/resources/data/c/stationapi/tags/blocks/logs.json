@@ -1,6 +1,12 @@
 {
   "values": [
-    "#c:logs/palm",
-    "#c:logs/mahogany"
+    {
+      "id": "#c:logs/palm",
+      "required": false
+    },
+    {
+      "id": "#c:logs/mahogany",
+      "required": false
+    }
   ]
 }

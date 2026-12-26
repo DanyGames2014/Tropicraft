@@ -1,6 +1,12 @@
 {
   "values": [
-    "#c:fences/bamboo",
-    "#c:fences/thatch"
+    {
+      "id": "#c:fences/bamboo",
+      "required": false
+    },
+    {
+      "id": "#c:fences/thatch",
+      "required": false
+    }
   ]
 }

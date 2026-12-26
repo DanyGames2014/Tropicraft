@@ -1,10 +1,28 @@
 {
   "values": [
-    "#c:leaves/palm",
-    "#c:leaves/mahogany",
-    "#c:leaves/grapefruit",
-    "#c:leaves/lime",
-    "#c:leaves/lemon",
-    "#c:leaves/orange"
+    {
+      "id": "#c:leaves/palm",
+      "required": false
+    },
+    {
+      "id": "#c:leaves/mahogany",
+      "required": false
+    },
+    {
+      "id": "#c:leaves/grapefruit",
+      "required": false
+    },
+    {
+      "id": "#c:leaves/lime",
+      "required": false
+    },
+    {
+      "id": "#c:leaves/lemon",
+      "required": false
+    },
+    {
+      "id": "#c:leaves/orange",
+      "required": false
+    }
   ]
 }
