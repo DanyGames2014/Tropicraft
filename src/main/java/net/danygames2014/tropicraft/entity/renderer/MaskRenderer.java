@@ -31,6 +31,24 @@ public class MaskRenderer {
         GL11.glPopMatrix();
     }
 
+    public static void renderWallMask(Mask mask, float scale, float thickness, float shiftX, float shiftY) {
+        GL11.glPushMatrix();
+        Tessellator tessellator = Tessellator.INSTANCE;
+
+        GL11.glEnable(GL12.GL_RESCALE_NORMAL);
+        GL11.glScalef(scale, scale, scale);
+        GL11.glRotatef(180.0F, 0.0F, 1.0F, 0.0F);
+        GL11.glRotatef(180.0F, 0.0F, 0.0F, 1.0F);
+        GL11.glTranslatef(-0.5F + shiftX, -0.5F + shiftY, thickness * 0.5F);
+
+        tessellator.startQuads();
+        extrudeSprite(tessellator, mask.getFrontSprite(), mask.getBackSprite(), thickness);
+        tessellator.draw();
+
+        GL11.glDisable(GL12.GL_RESCALE_NORMAL);
+        GL11.glPopMatrix();
+    }
+
     public static void extrudeSprite(Tessellator tessellator, Sprite frontSprite, Sprite backSprite, float thickness) {
         Sprite back = backSprite != null ? backSprite : frontSprite;
 
@@ -59,18 +77,18 @@ public class MaskRenderer {
         float height = 1.0F;
 
         // Front
-        tessellator.normal(0.0F, 0.0F, 1.0F);
-        tessellator.vertex(0.0, 0.0, 0.0, frontMaxU, frontMaxV);
-        tessellator.vertex(width, 0.0, 0.0, frontMinU, frontMaxV);
-        tessellator.vertex(width, height, 0.0, frontMinU, frontMinV);
-        tessellator.vertex(0.0, height, 0.0, frontMaxU, frontMinV);
+        tessellator.normal(0.0F, 0.0F, -1.0F);
+        tessellator.vertex(0.0, height, -thickness, frontMaxU, frontMinV);
+        tessellator.vertex(width, height, -thickness, frontMinU, frontMinV);
+        tessellator.vertex(width, 0.0, -thickness, frontMinU, frontMaxV);
+        tessellator.vertex(0.0, 0.0, -thickness, frontMaxU, frontMaxV);
 
         // Back
-        tessellator.normal(0.0F, 0.0F, -1.0F);
-        tessellator.vertex(0.0, height, -thickness, backMaxU, backMinV);
-        tessellator.vertex(width, height, -thickness, backMinU, backMinV);
-        tessellator.vertex(width, 0.0, -thickness, backMinU, backMaxV);
-        tessellator.vertex(0.0, 0.0, -thickness, backMaxU, backMaxV);
+        tessellator.normal(0.0F, 0.0F, 1.0F);
+        tessellator.vertex(0.0, 0.0, 0.0, backMaxU, backMaxV);
+        tessellator.vertex(width, 0.0, 0.0, backMinU, backMaxV);
+        tessellator.vertex(width, height, 0.0, backMinU, backMinV);
+        tessellator.vertex(0.0, height, 0.0, backMaxU, backMinV);
 
         // Left
         tessellator.normal(-1.0F, 0.0F, 0.0F);

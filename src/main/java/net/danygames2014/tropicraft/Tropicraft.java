@@ -460,6 +460,7 @@ public class Tropicraft {
         event.register(NAMESPACE.id("lava_ball"), LavaBallEntity.class);
         event.register(NAMESPACE.id("coconut_bomb"), CoconutBombEntity.class);
         event.register(NAMESPACE.id("falling_block"), TropicraftFallingBlockEntity.class);
+        event.register(NAMESPACE.id("lost_mask"), LostMaskEntity.class);
     }
 
     @EventListener
@@ -468,6 +469,7 @@ public class Tropicraft {
         event.register(NAMESPACE.id("poison_blot"), PoisonBlotEntity::new);
         event.register(NAMESPACE.id("coconut_bomb"), CoconutBombEntity::new);
         event.register(NAMESPACE.id("falling_block"), TropicraftFallingBlockEntity::new);
+        event.register(NAMESPACE.id("lost_mask"), LostMaskEntity::new);
     }
 
     @EventListener
@@ -498,6 +500,7 @@ public class Tropicraft {
         event.register(LavaBallEntity.class, new LavaBallRenderer());
         event.register(CoconutBombEntity.class, new CoconutBombRenderer());
         event.register(TropicraftFallingBlockEntity.class, new TropicraftFallingBlockRenderer());
+        event.register(LostMaskEntity.class, new LostMaskRenderer());
     }
 
     @EventListener
