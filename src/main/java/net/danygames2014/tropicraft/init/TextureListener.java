@@ -1,5 +1,7 @@
 package net.danygames2014.tropicraft.init;
 
+import net.danygames2014.tropicraft.item.mask.Mask;
+import net.danygames2014.tropicraft.item.mask.MaskRegistry;
 import net.mine_diver.unsafeevents.listener.EventListener;
 import net.modificationstation.stationapi.api.client.event.texture.TextureRegisterEvent;
 import net.modificationstation.stationapi.api.client.texture.atlas.Atlases;
@@ -20,5 +22,10 @@ public class TextureListener {
         
         tropicsWaterStill = atlas.addTexture(NAMESPACE.id("block/fluid/tropics_water_still")).index;
         tropicsWaterFlowing = atlas.addTexture(NAMESPACE.id("block/fluid/tropics_water_flowing")).index;
+
+        for(Mask mask : MaskRegistry.REGISTRY.values()) {
+            Atlases.getGuiItems().addTexture(mask.maskFront());
+            Atlases.getGuiItems().addTexture(mask.maskBack());
+        }
     }
 }
