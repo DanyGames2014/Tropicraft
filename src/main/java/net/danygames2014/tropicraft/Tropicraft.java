@@ -292,8 +292,8 @@ public class Tropicraft {
 
         // World
         volcanoBlock = new VolcanoBlock(NAMESPACE.id("volcano"));
-        tropicsWaterFlowingLiquidBlock = new TropicsWaterFlowingLiquidBlock(NAMESPACE.id("tropics_water_flowing"));
-        tropicsWaterStillLiquidBlock = new TropicsWaterStillLiquidBlock(NAMESPACE.id("tropics_water_still"));
+        tropicsWaterFlowingLiquidBlock = new TropicsWaterFlowingLiquidBlock(NAMESPACE.id("tropics_water_flowing")).setHardness(100.0F).setOpacity(1).disableTrackingStatistics().ignoreMetaUpdates();
+        tropicsWaterStillLiquidBlock = new TropicsWaterStillLiquidBlock(NAMESPACE.id("tropics_water_still")).setHardness(100.0F).setOpacity(1).disableTrackingStatistics().ignoreMetaUpdates();
         temporaryLavaBlock = new TemporaryLavaBlock(NAMESPACE.id("temporary_lava"));
     }
 
