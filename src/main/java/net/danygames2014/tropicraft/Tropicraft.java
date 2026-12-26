@@ -12,10 +12,13 @@ import net.danygames2014.tropicraft.block.volcano.VolcanoBlock;
 import net.danygames2014.tropicraft.block.volcano.VolcanoBlockEntity;
 import net.danygames2014.tropicraft.entity.*;
 import net.danygames2014.tropicraft.entity.renderer.*;
+import net.danygames2014.tropicraft.event.MaskRegisterEvent;
 import net.danygames2014.tropicraft.event.SiftingRecipeRegisterEvent;
+import net.danygames2014.tropicraft.init.MaskListener;
 import net.danygames2014.tropicraft.item.*;
 import net.danygames2014.tropicraft.item.armor.ScaleArmorItem;
 import net.danygames2014.tropicraft.item.food.PinaColadaItem;
+import net.danygames2014.tropicraft.item.mask.MaskItem;
 import net.danygames2014.tropicraft.world.dimension.TropicsDimension;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
@@ -186,6 +189,9 @@ public class Tropicraft {
     public static Item scaleLeggings;
     public static Item scaleBoots;
 
+    // Ashen
+    public static Item squareZordMask;
+
     // Records
     public static Item easternIslesRecord;
     public static Item buriedTreasureRecord;
@@ -205,6 +211,8 @@ public class Tropicraft {
 
     @EventListener
     public void registerBlocks(BlockRegistryEvent event) {
+        StationAPI.EVENT_BUS.post(new MaskRegisterEvent());
+
         // Bamboo
         bambooShootBlock = new BambooShootBlock(NAMESPACE.id("bamboo_shoot")).setTranslationKey(NAMESPACE, "bamboo_block").disableAutoItemRegistration().setSoundGroup(Block.DIRT_SOUND_GROUP);
         bambooBundle = new RotateableBlockTemplate(NAMESPACE.id("bamboo_bundle"), Material.WOOD).setTranslationKey(NAMESPACE, "bamboo_bundle").setHardness(1.0F).setResistance(0.1F).setSoundGroup(Block.WOOD_SOUND_GROUP);
@@ -339,6 +347,9 @@ public class Tropicraft {
         scaleChestplate = new ScaleArmorItem(NAMESPACE.id("scale_chestplate"), 2, 1).setTranslationKey(NAMESPACE, "scale_chestplate");
         scaleLeggings = new ScaleArmorItem(NAMESPACE.id("scale_leggings"), 2, 2).setTranslationKey(NAMESPACE, "scale_leggings");
         scaleBoots = new ScaleArmorItem(NAMESPACE.id("scale_boots"), 2, 3).setTranslationKey(NAMESPACE, "scale_boots");
+
+        // Ashen
+        squareZordMask = new MaskItem(NAMESPACE.id("square_zord_mask"), MaskListener.squareZordMask);
 
         // Records
         easternIslesRecord = new TropiRecordItem(NAMESPACE.id("eastern_isles_record"), "tropicraft:eastern_isles", "Frox - Eastern Isles").setTranslationKey(NAMESPACE.id("eastern_isles_record"));
