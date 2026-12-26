@@ -97,6 +97,10 @@ public class PoisonBlotEntity extends ArrowEntity implements EntitySpawnDataProv
             this.prevYaw = this.yaw = (float) (Math.atan2(this.velocityX, this.velocityZ) * 180.0 / 3.1415927410125732);
             this.prevPitch = this.pitch = (float) (Math.atan2(this.velocityY, var1) * 180.0 / 3.1415927410125732);
         }
+        
+        if (world.isRemote) {
+            return;
+        }
 
         Vec3d var16 = Vec3d.createCached(this.x, this.y, this.z);
         Vec3d var17 = Vec3d.createCached(this.x + this.velocityX, this.y + this.velocityY, this.z + this.velocityZ);
