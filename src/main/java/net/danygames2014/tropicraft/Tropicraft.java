@@ -191,6 +191,18 @@ public class Tropicraft {
 
     // Ashen
     public static Item squareZordMask;
+    public static Item hornMonkeyMask;
+    public static Item oblongatronMask;
+    public static Item headinatorMask;
+    public static Item squareHornMask;
+    public static Item screwAttackMask;
+    public static Item theBrainMask;
+    public static Item batBoyMask;
+    public static Item invaderMask;
+    public static Item mojoMask;
+    public static Item warthogMask;
+    public static Item theHeartMask;
+    public static Item enigmaMask;
 
     // Records
     public static Item easternIslesRecord;
@@ -350,6 +362,18 @@ public class Tropicraft {
 
         // Ashen
         squareZordMask = new MaskItem(NAMESPACE.id("square_zord_mask"), MaskListener.squareZordMask);
+        hornMonkeyMask = new MaskItem(NAMESPACE.id("horn_monkey_mask"), MaskListener.hornMonkeyMask);
+        oblongatronMask = new MaskItem(NAMESPACE.id("oblongatron_mask"), MaskListener.oblongatronMask);
+        headinatorMask = new MaskItem(NAMESPACE.id("headinator_mask"), MaskListener.headinatorMask);
+        squareHornMask = new MaskItem(NAMESPACE.id("square_horn_mask"), MaskListener.squareHornMask);
+        screwAttackMask = new MaskItem(NAMESPACE.id("screw_attack_mask"), MaskListener.screwAttackMask);
+        theBrainMask = new MaskItem(NAMESPACE.id("the_brain_mask"), MaskListener.theBrainMask);
+        batBoyMask = new MaskItem(NAMESPACE.id("bat_boy_mask"), MaskListener.batBoyMask);
+        invaderMask = new MaskItem(NAMESPACE.id("invader_mask"), MaskListener.invaderMask);
+        mojoMask = new MaskItem(NAMESPACE.id("mojo_mask"), MaskListener.mojoMask);
+        warthogMask = new MaskItem(NAMESPACE.id("warthog_mask"), MaskListener.warthogMask);
+        theHeartMask = new MaskItem(NAMESPACE.id("the_heart_mask"), MaskListener.theHeartMask);
+        enigmaMask = new MaskItem(NAMESPACE.id("enigma_mask"), MaskListener.enigmaMask);
 
         // Records
         easternIslesRecord = new TropiRecordItem(NAMESPACE.id("eastern_isles_record"), "tropicraft:eastern_isles", "Frox - Eastern Isles").setTranslationKey(NAMESPACE.id("eastern_isles_record"));
