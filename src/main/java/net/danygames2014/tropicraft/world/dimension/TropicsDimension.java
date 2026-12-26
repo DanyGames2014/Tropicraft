@@ -1,5 +1,6 @@
 package net.danygames2014.tropicraft.world.dimension;
 
+import net.danygames2014.tropicraft.Tropicraft;
 import net.danygames2014.tropicraft.world.biome.source.TropicsBiomeSource;
 import net.danygames2014.tropicraft.world.chunk.TropicsChunkGenerator;
 import net.fabricmc.api.EnvType;
@@ -13,6 +14,11 @@ public class TropicsDimension extends Dimension implements TravelMessageProvider
 
     public TropicsDimension(int id) {
         this.id = id;
+    }
+
+    @Override
+    public boolean isValidSpawnPoint(int x, int z) {
+        return this.world.getSpawnBlockId(x, z) == Tropicraft.purifiedSand.id;
     }
 
     // Translation
