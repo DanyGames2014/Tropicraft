@@ -116,6 +116,22 @@ item.tropicraft.orange_beach_chair.name=Orange Beach Chair
 item.tropicraft.white_beach_chair.name=White Beach Chair
 item.tropicraft.random_beach_chair.name=Random Beach Chair
 
+## Ashen
+item.tropicraft.square_zord_mask.name=Square Zord
+item.tropicraft.horn_monkey_mask.name=Horn Monkey
+item.tropicraft.oblongatron_mask.name=Oblongatron
+item.tropicraft.headinator_mask.name=Headinator
+item.tropicraft.square_horn_mask.name=Square Horn
+item.tropicraft.screw_attack_mask.name=Screw Attack
+item.tropicraft.the_brain_mask.name=The Brain
+item.tropicraft.bat_boy_mask.name=Bat Boy
+item.tropicraft.bat_boy_mask.name=Bat Boy
+item.tropicraft.invader_mask.name=Invader
+item.tropicraft.mojo_mask.name=Mojo
+item.tropicraft.warthog_mask.name=Warthog
+item.tropicraft.the_heart_mask.name=The Heart
+item.tropicraft.enigma_mask.name=Enigma
+
 ## Resources & Tools
 tile.tropicraft.azurite_ore.name=Azurite Ore
 item.tropicraft.azurite.name=Azurite
