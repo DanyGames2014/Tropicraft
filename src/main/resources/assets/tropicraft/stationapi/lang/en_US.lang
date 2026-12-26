@@ -1,4 +1,3 @@
-# Blocks
 ## Bamboo
 tile.tropicraft.bamboo_shoot.name=Bamboo Shoot
 tile.tropicraft.bamboo_bundle.name=Bamboo Bundle
@@ -87,7 +86,6 @@ tile.tropicraft.volcano.name=Volcano Controller
 tile.tropicraft.tropics_water_still.name=Tropics Water Still
 tile.tropicraft.tropics_water_flowing.name=Tropics Water Flowing
 
-# Items
 ## Debug
 item.tropicraft.pina_colada.name=Pina Colada
 
@@ -117,6 +115,26 @@ item.tropicraft.magenta_beach_chair.name=Magenta Beach Chair
 item.tropicraft.orange_beach_chair.name=Orange Beach Chair
 item.tropicraft.white_beach_chair.name=White Beach Chair
 item.tropicraft.random_beach_chair.name=Random Beach Chair
+
+## Resources & Tools
+tile.tropicraft.azurite_ore.name=Azurite Ore
+item.tropicraft.azurite.name=Azurite
+
+tile.tropicraft.eudialyte_ore.name=Eudialyte Ore
+item.tropicraft.eudialyte_shard.name=Eudialyte Shard
+item.tropicraft.eudialyte_sword.name=Eudialyte Sword
+item.tropicraft.eudialyte_shovel.name=Eudialyte Shovel
+item.tropicraft.eudialyte_pickaxe.name=Eudialyte Pickaxe
+item.tropicraft.eudialyte_axe.name=Eudialyte Axe
+item.tropicraft.eudialyte_hoe.name=Eudialyte Hoe
+
+tile.tropicraft.zircon_ore.name=Zircon Ore
+item.tropicraft.zircon_crystal.name=Zircon Crystal
+item.tropicraft.zircon_spear.name=Zircon Spear
+item.tropicraft.zircon_shovel.name=Zircon Shovel
+item.tropicraft.zircon_pickaxe.name=Zircon Pickaxe
+item.tropicraft.zircon_axe.name=Zircon Axe
+item.tropicraft.zircon_hoe.name=Zircon Hoe
 
 ## Palm
 item.tropicraft.coconut_chunk.name=Coconut Chunk

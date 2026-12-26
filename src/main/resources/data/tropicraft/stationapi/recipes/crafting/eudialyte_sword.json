@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern":
+  [
+    "e",
+    "e",
+    "s"
+  ],
+  "key":
+  {
+    "e":
+    {
+      "tag": "c:gems/eudialyte"
+    },
+    "s": 
+    {
+      "tag": "c:sticks/bamboo"
+    }
+  },
+  "result":
+  {
+    "item": "tropicraft:eudialyte_sword"
+  }
+}

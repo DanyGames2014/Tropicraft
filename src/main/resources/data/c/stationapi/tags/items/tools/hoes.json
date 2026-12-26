@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "#c:tools/hoes/eudialyte",
+      "required": false
+    },
+    {
+      "id": "#c:tools/hoes/zircon",
+      "required": false
+    }
+  ]
+}

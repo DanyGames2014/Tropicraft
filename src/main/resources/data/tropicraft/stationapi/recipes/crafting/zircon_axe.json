@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern":
+  [
+    "zz",
+    "zs",
+    " s"
+  ],
+  "key":
+  {
+    "z":
+    {
+      "tag": "c:gems/zircon"
+    },
+    "s": 
+    {
+      "tag": "c:sticks/bamboo"
+    }
+  },
+  "result":
+  {
+    "item": "tropicraft:zircon_axe"
+  }
+}

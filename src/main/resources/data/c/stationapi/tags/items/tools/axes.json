@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "#c:tools/axes/eudialyte",
+      "required": false
+    },
+    {
+      "id": "#c:tools/axes/zircon",
+      "required": false
+    }
+  ]
+}

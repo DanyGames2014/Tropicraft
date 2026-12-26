@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "#c:tools/swords/eudialyte",
+      "required": false
+    },
+    {
+      "id": "#c:tools/swords/zircon",
+      "required": false
+    }
+  ]
+}

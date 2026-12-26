@@ -28,6 +28,7 @@ import net.mine_diver.unsafeevents.listener.EventListener;
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.item.Item;
+import net.minecraft.item.ToolMaterial;
 import net.modificationstation.stationapi.api.StationAPI;
 import net.modificationstation.stationapi.api.client.event.block.entity.BlockEntityRendererRegisterEvent;
 import net.modificationstation.stationapi.api.client.event.render.entity.EntityRendererRegisterEvent;
@@ -37,6 +38,7 @@ import net.modificationstation.stationapi.api.client.texture.atlas.ExpandableAtl
 import net.modificationstation.stationapi.api.event.block.entity.BlockEntityRegisterEvent;
 import net.modificationstation.stationapi.api.event.entity.EntityRegisterEvent;
 import net.modificationstation.stationapi.api.event.registry.*;
+import net.modificationstation.stationapi.api.item.tool.ToolMaterialFactory;
 import net.modificationstation.stationapi.api.mod.entrypoint.Entrypoint;
 import net.modificationstation.stationapi.api.registry.DimensionContainer;
 import net.modificationstation.stationapi.api.template.block.TemplateBlock;
@@ -179,9 +181,25 @@ public class Tropicraft {
     // TODO: Ashen Masks
 
     // Resources
-    // TODO: Eudialyte
-    // TODO: Zircon
-
+    public static Block azuriteOre;
+    public static Item azurite;
+    
+    public static Block eudialyteOre;
+    public static Item eudialyteShard;
+    public static Item eudialyteSword;
+    public static Item eudialyteShovel;
+    public static Item eudialytePickaxe;
+    public static Item eudialyteAxe;
+    public static Item eudialyteHoe;
+    
+    public static Block zirconOre;
+    public static Item zirconCrystal;
+    public static Item zirconSpear;
+    public static Item zirconShovel;
+    public static Item zirconPickaxe;
+    public static Item zirconAxe;
+    public static Item zirconHoe;
+    
     // Scale
     public static Item scale;
     public static Item scaleHelmet;
@@ -310,6 +328,11 @@ public class Tropicraft {
         sifter = new SifterBlock(NAMESPACE.id("sifter")).setTranslationKey(NAMESPACE, "sifter").setHardness(1.0F).setSoundGroup(Block.WOOD_SOUND_GROUP);
         purifiedSand = new PurifiedSandBlock(NAMESPACE.id("purified_sand"), 18).setTranslationKey(NAMESPACE, "purified_sand").setHardness(0.5F).setSoundGroup(Block.SAND_SOUND_GROUP); // Falling texture is just regular sand, better than nothing
 
+        // Resources
+        azuriteOre = new AzuriteOreBlock(NAMESPACE.id("azurite_ore"), Material.STONE).setTranslationKey(NAMESPACE, "azurite_ore").setHardness(4.3F).setResistance(3.0F).setSoundGroup(Block.STONE_SOUND_GROUP);
+        eudialyteOre = new EudialyteOreBlock(NAMESPACE.id("eudialyte_ore"), Material.STONE).setTranslationKey(NAMESPACE, "eudialyte_ore").setHardness(2.1F).setResistance(5.0F).setSoundGroup(Block.STONE_SOUND_GROUP);
+        zirconOre = new ZirconOreBlock(NAMESPACE.id("zircon_ore"), Material.STONE).setTranslationKey(NAMESPACE, "zircon_ore").setHardness(3.2F).setResistance(3.0F).setSoundGroup(Block.STONE_SOUND_GROUP);
+        
         // World
         volcanoBlock = new VolcanoBlock(NAMESPACE.id("volcano"));
         tropicsWaterFlowingLiquidBlock = new TropicsWaterFlowingLiquidBlock(NAMESPACE.id("tropics_water_flowing")).setHardness(100.0F).setOpacity(1).disableTrackingStatistics().ignoreMetaUpdates();
@@ -352,6 +375,25 @@ public class Tropicraft {
 
         // Mob Drops
         poisonousFrogSkin = new TemplateItem(NAMESPACE.id("poisonous_frog_skin")).setTranslationKey(NAMESPACE, "poisonous_frog_skin");
+        
+        // Resources & Tools
+        ToolMaterial eudialyteToolMaterial = ToolMaterialFactory.create("eudialyte", 1, 180, 5.75F, 1);
+        ToolMaterial zirconToolMaterial = ToolMaterialFactory.create("zircon", 3, 131, 6.5F, 2);
+        
+        azurite = new TemplateItem(NAMESPACE.id("azurite"));
+        eudialyteShard = new TemplateItem(NAMESPACE.id("eudialyte_shard"));
+        eudialyteSword = new TemplateSwordItem(NAMESPACE.id("eudialyte_sword"), eudialyteToolMaterial);
+        eudialyteShovel = new TemplateShovelItem(NAMESPACE.id("eudialyte_shovel"), eudialyteToolMaterial);
+        eudialytePickaxe = new TemplatePickaxeItem(NAMESPACE.id("eudialyte_pickaxe"), eudialyteToolMaterial);
+        eudialyteAxe = new TemplateAxeItem(NAMESPACE.id("eudialyte_axe"), eudialyteToolMaterial);
+        eudialyteHoe = new TemplateHoeItem(NAMESPACE.id("eudialyte_hoe"), eudialyteToolMaterial);
+        
+        zirconCrystal = new TemplateItem(NAMESPACE.id("zircon_crystal"));
+        zirconSpear = new TemplateSwordItem(NAMESPACE.id("zircon_spear"), zirconToolMaterial);
+        zirconShovel = new TemplateShovelItem(NAMESPACE.id("zircon_shovel"), zirconToolMaterial);
+        zirconPickaxe = new TemplatePickaxeItem(NAMESPACE.id("zircon_pickaxe"), zirconToolMaterial);
+        zirconAxe = new TemplateAxeItem(NAMESPACE.id("zircon_axe"), zirconToolMaterial);
+        zirconHoe = new TemplateHoeItem(NAMESPACE.id("zircon_hoe"), zirconToolMaterial);
 
         // Iguana
         scale = new TemplateItem(NAMESPACE.id("scale")).setTranslationKey(NAMESPACE, "scale");

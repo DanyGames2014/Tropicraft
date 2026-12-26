@@ -2,6 +2,9 @@
   "values": [
     "tropicraft:chunk_o_head",
     "tropicraft:chunk_o_slab",
-    "tropicraft:chunk_o_stairs"
+    "tropicraft:chunk_o_stairs",
+    "tropicraft:azurite_ore",
+    "tropicraft:eudialyte_ore",
+    "tropicraft:zircon_ore"
   ]
 }

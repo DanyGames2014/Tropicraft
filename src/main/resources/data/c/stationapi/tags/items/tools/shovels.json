@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "#c:tools/shovels/eudialyte",
+      "required": false
+    },
+    {
+      "id": "#c:tools/shovels/zircon",
+      "required": false
+    }
+  ]
+}

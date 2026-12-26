@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "#c:tools/pickaxes/eudialyte",
+      "required": false
+    },
+    {
+      "id": "#c:tools/pickaxes/zircon",
+      "required": false
+    }
+  ]
+}
