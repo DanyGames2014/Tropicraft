@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern":
+  [
+    " g ",
+    "gcg",
+    " g "
+  ],
+  "key":
+  {
+    "g":
+    {
+      "tag": "c:gunpowders"
+    },
+    "c":
+    {
+      "item": "tropicraft:coconut"
+    }
+  },
+  "result":
+  {
+    "item": "tropicraft:coconut_bomb",
+    "count": 1
+  }
+}
